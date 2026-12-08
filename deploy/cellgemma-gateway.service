@@ -1,0 +1,28 @@
+[Unit]
+Description=CellGemma gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=cellgemma
+Group=cellgemma
+WorkingDirectory=/opt/opencell/gateway
+EnvironmentFile=/etc/cellgemma-gateway.env
+ExecStart=/opt/opencell/gateway/.venv/bin/uvicorn app:create_app --factory --host 127.0.0.1 --port 8800 --workers 1
+Restart=on-failure
+RestartSec=3
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/cellgemma-gateway
+StateDirectory=cellgemma-gateway
+StateDirectoryMode=0700
+UMask=0077
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target

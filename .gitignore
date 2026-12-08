@@ -1,0 +1,23 @@
+node_modules
+dist
+test-results
+playwright-report
+__pycache__
+.pytest_cache
+.venv
+.env
+*.env
+/data/
+gateway/data/
+server/data/
+*.sqlite
+*.db
+.DS_Store
+video/node_modules
+video/out
+# Local notes and earlier drafts, not part of the project
+explainer/
+src/old/
+internal/
+video/.hyperframes
+video/renders

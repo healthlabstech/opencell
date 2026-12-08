@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; }
+    #root .wall-t { position: absolute; left: 150px; top: 340px; width: 820px; font-size: 84px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.08; color: #1d1d1f; }
+    #root .w { display: inline-block; }
+    #root .a { color: #d4574e; }
+    #root .wall-card { position: absolute; left: 1080px; top: 130px; width: 690px; height: 820px; background: #fff; border: 1px solid #e3e5e8; border-radius: 20px; overflow: hidden; }
+    #root .wall-head { position: absolute; left: 0; right: 0; top: 0; height: 84px; padding: 0 36px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e3e5e8; background: #fff; z-index: 2; font-size: 28px; color: #6e6e73; }
+    #root .wall-head b { color: #1d1d1f; font-weight: 600; }
+    #root .wall-view { position: absolute; left: 0; right: 0; top: 84px; bottom: 0; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent); mask-image: linear-gradient(to bottom, #000 80%, transparent); }
+    #root .wall-rows { position: absolute; left: 0; right: 0; top: 0; }
+    #root .wall-row { height: 64px; padding: 0 36px; display: flex; align-items: center; justify-content: space-between; font-size: 32px; font-weight: 600; letter-spacing: -0.01em; color: #1d1d1f; border-bottom: 1px solid #f0f1f3; }
+    #root .wall-row span { font-variant-numeric: tabular-nums; font-weight: 400; }
+    #root .wall-row .up { color: #d4574e; } #root .wall-row .dn { color: #1f8a7a; }
+  </style>
+  <div id="root" data-composition-id="wall" data-width="1920" data-height="1080">
+    <h1 class="wall-t clip" id="wall-l0" data-start="0.15" data-duration="2.7"><span class="w">AI</span> <span class="w">can</span> <span class="w">now</span> <span class="w">predict</span> <span class="w">how</span> <span class="w">a</span> <span class="w">cell</span> <span class="w">responds</span> <span class="w">to</span> <span class="w">a</span> <span class="w">drug.</span></h1>
+    <h1 class="wall-t clip" id="wall-l1" data-start="3" data-duration="2.6"><span class="w">But</span> <span class="w">it</span> <span class="w">answers</span> <span class="w">like</span> <span class="w a">this.</span></h1>
+    <div class="wall-card clip" id="wall-card" data-start="0" data-duration="5.6">
+      <div class="wall-head"><b>Predicted change</b><span>log fold change</span></div>
+      <div class="wall-view"><div class="wall-rows" id="wall-rows" data-layout-ignore data-layout-allow-overlap data-layout-allow-overflow></div></div>
+    </div>
+  </div>
+  <script>
+    const GENES = [["MYH9","+0.3561"],["HSP90AA1","+0.3277"],["HSP90B1","+0.2809"],["HSP90AB1","+0.2775"],["ARL6IP1","+0.2705"],["NCL","+0.2574"],["TOP2A","+0.2438"],["SQSTM1","+0.2375"],["EXT1","+0.2325"],["PABPC1","+0.2237"],["DHRS2","+0.2217"],["H1-0","+0.2187"],["H3-3B","+0.2100"]];
+    const DOWN = [["FNDC3B","−0.3989"],["SERPINE1","−0.3899"],["NDRG1","−0.3512"],["MDM2","−0.3470"],["CA12","−0.3401"],["PARD3","−0.2953"],["SOD2","−0.2787"]];
+    const rows = [...GENES, ...DOWN, ...GENES, ...DOWN, ...GENES, ...DOWN];
+    document.getElementById("wall-rows").innerHTML = rows.map(([g, v]) => '<div class="wall-row">' + g + '<span class="' + (v[0] === "+" ? "up" : "dn") + '">' + v + '</span></div>').join("");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#wall-l0 .w", { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out", stagger: 0.07 }, 0.15);
+    tl.to("#wall-l0", { opacity: 0, y: -20, duration: 0.35, ease: "power2.in" }, 2.5);
+    tl.fromTo("#wall-l1 .w", { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out", stagger: 0.09 }, 3);
+    tl.to("#wall-l1", { opacity: 0, y: -20, duration: 0.35, ease: "power2.in" }, 5.2);
+    tl.fromTo("#wall-card", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 0);
+    tl.fromTo("#wall-rows", { y: 0 }, { y: -1500, duration: 4.6, ease: "power2.in" }, 0.6);
+    tl.to("#wall-card", { opacity: 0, y: -30, duration: 0.4, ease: "power2.in" }, 5.15);
+    window.__timelines["wall"] = tl;
+  </script>
+</template>

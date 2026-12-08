@@ -1,0 +1,13 @@
+# HTTPS in front of the gateway, with automatic certificates.
+api.your-domain.com {
+	encode zstd gzip
+	request_body { max_size 32KB }
+	reverse_proxy 127.0.0.1:8800 {
+		# Caddy sets X-Forwarded-For itself, so the gateway can trust the last entry
+		flush_interval -1
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}

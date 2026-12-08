@@ -1,0 +1,10 @@
+# torch (a CUDA build) is expected to be installed already.
+transformers>=5.5
+accelerate
+safetensors
+huggingface_hub
+fastapi
+uvicorn[standard]
+numpy
+pytest
+httpx

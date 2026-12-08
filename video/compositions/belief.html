@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; display: grid; place-items: center; font-family: Inter, sans-serif; }
+    #root .belief-t { grid-area: 1 / 1; width: 1600px; text-align: center; font-size: 112px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.06; color: #1d1d1f; }
+    #root .w { display: inline-block; }
+    #root .a { color: #1a73e8; }
+  </style>
+  <div id="root" data-composition-id="belief" data-width="1920" data-height="1080">
+    <h1 class="belief-t clip" id="belief-l0" data-start="0.2" data-duration="2.5"><span class="w">We</span> <span class="w">believe</span> <span class="w">anyone</span> <span class="w">should</span> <span class="w">be</span> <span class="w">able</span> <span class="w">to</span> <span class="w a">see</span> <span class="w">what</span> <span class="w">a</span> <span class="w">cell</span> <span class="w">does.</span></h1>
+    <h1 class="belief-t clip" id="belief-l1" data-start="2.9" data-duration="1.5000000000000004"><span class="w">So</span> <span class="w">we</span> <span class="w">built</span> <span class="w a">OpenCell.</span></h1>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#belief-l0 .w",{opacity:0,y:34,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.7,ease:"expo.out",stagger:.075},0.2);
+    tl.to("#belief-l0",{opacity:0,y:-24,duration:.35,ease:"power2.in"},2.32);
+    tl.fromTo("#belief-l1 .w",{opacity:0,y:34,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.7,ease:"expo.out",stagger:.075},2.9);
+    tl.to("#belief-l1",{opacity:0,y:-24,duration:.35,ease:"power2.in"},4.02);
+    window.__timelines["belief"] = tl;
+  </script>
+</template>

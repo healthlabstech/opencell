@@ -1,0 +1,5 @@
+# For trying the stack on a machine without Dokploy:
+#   docker compose -p opencell -f docker-compose.yml -f docker-compose.local.yml --env-file ~/opencell/secrets/opencell.env up -d --build
+networks:
+  dokploy-network:
+    external: false

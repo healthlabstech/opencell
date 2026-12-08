@@ -1,0 +1,7 @@
+{
+  "tagOwners": { "tag:gateway": ["autogroup:admin"], "tag:gpu": ["autogroup:admin"] },
+  "acls": [
+    { "action": "accept", "src": ["tag:gateway"], "dst": ["tag:gpu:8811"] },
+    { "action": "accept", "src": ["autogroup:admin"], "dst": ["tag:gpu:22", "tag:gateway:22"] }
+  ]
+}

@@ -1,0 +1,11 @@
+# The model server (server/) for NVIDIA machines. NVIDIA's image works on both arm64 and x86.
+# NVIDIA's PyTorch image already carries the CUDA build of torch. Build context: the repository root.
+ARG BASE=nvcr.io/nvidia/pytorch:25.09-py3
+FROM ${BASE}
+WORKDIR /app
+COPY server/requirements.txt deploy/docker/model-constraints.txt ./
+RUN grep -v -i -E '^(torch|pytest)' requirements.txt > /tmp/run.txt && pip install --no-cache-dir -r /tmp/run.txt -c model-constraints.txt
+COPY server/core.py server/guard.py server/server.py server/sources.py ./
+ENV PYTHONUNBUFFERED=1
+EXPOSE 8811
+CMD ["python", "-m", "uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8811", "--workers", "1", "--no-access-log"]

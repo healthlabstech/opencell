@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; }
+    #root > * { position: absolute; left: 0; right: 0; margin: 0 auto; }
+    #root .lock { top: 215px; display: flex; align-items: center; justify-content: center; gap: 36px; }
+    #root .mark { width: 220px; height: 220px; position: relative; }
+    #root .mark img { width: 220px; height: 220px; display: block; }
+    #root .word { font-size: 168px; font-weight: 600; letter-spacing: -0.045em; color: #1d1d1f; line-height: 1; padding-right: 8px; }
+    #root .tag { top: 515px; font-size: 56px; font-weight: 600; letter-spacing: -0.03em; color: #1d1d1f; text-align: center; }
+    #root .tag .a { color: #1a73e8; }
+    #root .sub { top: 615px; width: 1100px; font-size: 32px; line-height: 1.4; color: #6e6e73; text-align: center; max-width: 1100px; }
+    #root .sub b { color: #1d1d1f; font-weight: 600; }
+    #root .btn { top: 760px; width: max-content; height: 76px; padding: 0 44px; display: inline-flex; align-items: center; border-radius: 14px; background: #1a73e8; color: #fff; font-size: 34px; font-weight: 600; letter-spacing: -0.01em; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div class="lock clip" id="end-lock" data-start="0" data-duration="6">
+      <div class="mark" id="end-mark"><img src="assets/mark.webp" alt="" /></div>
+      <div class="word" id="end-word">OpenCell</div>
+    </div>
+    <div class="tag clip" id="end-tag" data-start="1.5" data-duration="4.5">Medical research <span class="a">anyone can see.</span></div>
+    <div class="sub clip" id="end-sub" data-start="2.1" data-duration="3.9">An open-source initiative by <b>Health Labs</b>. <b>CellGemma</b>, from Google DeepMind, is the first model. More will follow.</div>
+    <div class="btn clip" id="end-btn" data-start="2.8" data-duration="3.2">opencell.healthlabs.tech</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // everything settles in slowly: a soft fade and a short rise, one thing after another, no wipes or pops
+    const soft = "power3.out";
+    tl.fromTo("#end-mark", { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 1.3, ease: soft }, 0.2);
+    tl.fromTo("#end-word", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 1.2, ease: soft }, 0.65);
+    tl.fromTo("#end-tag", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.1, ease: soft }, 1.6);
+    tl.fromTo("#end-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.1, ease: soft }, 2.2);
+    tl.fromTo("#end-btn", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 1.1, ease: soft }, 2.8);
+    window.__timelines["end"] = tl;
+  </script>
+</template>

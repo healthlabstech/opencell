@@ -1,0 +1,21 @@
+# Cloudflare Tunnel connector for this machine. Outbound only: nothing listens on the internet.
+# Use a tunnel of its own (not the office Mac's). Public hostnames are added in the Cloudflare dashboard
+# (Zero Trust > Networks > Tunnels), one per service, each pointing at http://dokploy-traefik:80. No wildcards.
+name: cloudflared
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:2026.11.2
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --metrics 127.0.0.1:2000 run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in the Dokploy Environment tab}
+    healthcheck:
+      test: ['CMD', 'cloudflared', 'tunnel', '--metrics', '127.0.0.1:2000', 'ready']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - dokploy-network
+networks:
+  dokploy-network:
+    external: true

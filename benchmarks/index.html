@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Reported benchmarks · OpenCell</title>
+  <meta name="description" content="Where CellGemma is strong and where it is weak, from Google's published report." />
+  <meta property="og:title" content="Reported benchmarks · OpenCell" /><meta property="og:description" content="Where CellGemma is strong and where it is weak, from Google's published report." /><meta property="og:type" content="website" />
+  <link rel="icon" href="/brand/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" /><link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" /><link rel="manifest" href="/brand/site.webmanifest" /><meta name="theme-color" content="#F3F3F3" />
+  <meta property="og:image" content="https://opencell.healthlabs.tech/brand/og-image.png" /><meta property="og:site_name" content="OpenCell" /><meta name="twitter:card" content="summary_large_image" />
+  <script src="/config.js"></script>
+</head>
+<body data-page="bench">
+  <div class="app">
+    <header class="top">
+      <div class="nav-l"><a class="brand" href="/" aria-label="OpenCell, home"><span class="mark" aria-hidden="true"></span><span><b>OpenCell</b></span></a><nav class="nav-links" aria-label="Main">
+        <a href="/app/">Predict</a>
+        <a href="/simulations/">Simulations</a>
+        <a href="/benchmarks/" aria-current="page">Benchmarks</a>
+        <a href="/models/">Models</a>
+      </nav></div>
+      <div class="top-r">
+        
+        <span class="usage" id="usage" data-testid="usage" hidden><i></i><span></span></span>
+        <button class="ghost" id="signout" hidden>Sign out</button>
+        <button class="ghost" id="aboutBtn">About</button>
+      </div>
+    </header>
+
+    <nav class="rail" id="rail" aria-label="Examples"></nav>
+
+    <main class="stage" id="stage">
+      <div class="view" id="view">
+        <canvas id="gl" aria-label="3D cell. Drag to turn it. Click a part to learn about it."></canvas>
+        <div class="cellskel" aria-hidden="true"><i class="sk round"></i><i class="sk round core"></i></div><span class="sr-only" role="status" id="cellloading">Loading the 3D cell…</span>
+        <canvas id="field" hidden></canvas>
+        <div class="chart" id="chart" hidden></div>
+        <div class="pins" id="pins"></div>
+        <div class="titleblock"><h1 id="title"></h1><p id="sub"></p><span class="badge" id="badge"></span></div>
+        <div class="modes" id="modes" role="group" aria-label="View"></div>
+        <div class="legend" id="legend" aria-label="Parts of the cell. Pick one to open it."></div>
+        <button class="back" id="back" hidden>← Back to the cell</button>
+        <div class="tip" id="tip">Drag to turn · Click a part to open it</div>
+        <p class="fieldcap" id="fieldcap" hidden></p>
+      </div>
+      <div class="scrub" id="scrub">
+        <button class="play" id="play" aria-label="Play or pause the tour"></button>
+        <div class="track"><input id="range" type="range" min="0" max="1000" value="0" aria-label="Step through the example" /><div class="ticks" id="ticks"></div></div>
+        <span class="auto" id="auto">Auto tour</span>
+      </div>
+    </main>
+
+    <aside class="side" id="side"></aside>
+    <footer class="foot" data-testid="footer"><span>© <a href="https://www.healthlabs.tech/" target="_blank" rel="noopener">Health Labs</a> · Open source, Apache-2.0</span>
+    <nav aria-label="Footer"><a href="/simulations/">Simulations</a><a href="/benchmarks/">Reported benchmarks</a><a href="/privacy/">Privacy</a><a href="https://github.com/healthlabstech/opencell" target="_blank" rel="noopener">GitHub</a><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">CellGemma by Google DeepMind</a></nav>
+    <span class="rs">Research use only. Not for diagnosis or patient care.</span></footer>
+  </div>
+  
+  <dialog id="about">
+    <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+    <h2>About this page</h2>
+    <p><b>OpenCell is an open source initiative by <a href="https://www.healthlabs.tech/" target="_blank" rel="noopener">Health Labs</a> to make medical research easier to see, test and share.</b> CellGemma is the first model we have added. More will follow.</p>
+    <p><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">CellGemma</a> is an open model from <b>Google DeepMind</b> (Apache 2.0). It reads a cell's baseline gene activity plus a treatment and predicts which genes switch on or off. OpenCell shows a prediction on a 3D cell, explains it in plain words and lets you download it. The predictions come from their model.</p>
+    <h3>Please read</h3>
+    <ul>
+      <li><b>Predictions are not lab results.</b> They are the model's guess for a real control cell. Nobody has checked them in an experiment.</li>
+      <li><b>Research only.</b> The model is not for diagnosis, patient care or medical decisions.</li>
+      <li><b>Reported by Google.</b> The CellGemma report is a preprint and has not been peer reviewed. The published examples come from Google's report, model card and blog posts, and each one lists its sources.</li>
+      <li><b>Download what you need.</b> We do not keep your results.</li>
+    </ul>
+    <h3>Credits</h3>
+    <ul>
+      <li><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">CellGemma model card</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">launch post</a> and <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">report</a>, by Google DeepMind.</li>
+      <li>Protein locations: <a href="https://www.proteinatlas.org/" target="_blank" rel="noopener">Human Protein Atlas</a> and <a href="https://www.uniprot.org/" target="_blank" rel="noopener">UniProt</a> (CC BY 4.0). Gene positions: <a href="https://www.ensembl.org/" target="_blank" rel="noopener">Ensembl</a>. Gene descriptions: <a href="https://mygene.info/" target="_blank" rel="noopener">MyGene.info</a> and NCBI.</li>
+    </ul>
+    <p class="fine"><b>OpenCell is independent.</b> It is not affiliated with, sponsored by or endorsed by Google or Google DeepMind.</p>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

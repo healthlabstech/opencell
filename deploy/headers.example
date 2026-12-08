@@ -1,0 +1,14 @@
+# For hosts that read a _headers file (Cloudflare Pages, Netlify). Copy to dist/_headers and replace api.your-domain.com.
+# The page needs: Google sign-in (script, frame, connect), the gateway, and nothing else.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://api.your-domain.com https://accounts.google.com/gsi/; img-src 'self' data: https://lh3.googleusercontent.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Built files have a hash in their name, so they can be kept for a year. Pages themselves must always be re-checked.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/
+  Cache-Control: no-cache

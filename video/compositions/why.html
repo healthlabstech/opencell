@@ -1,0 +1,17 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; display: grid; place-items: center; font-family: Inter, sans-serif; }
+    #root .why-t { grid-area: 1 / 1; width: 1600px; text-align: center; font-size: 112px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.06; color: #1d1d1f; }
+    #root .w { display: inline-block; }
+    #root .a { color: #1a73e8; }
+  </style>
+  <div id="root" data-composition-id="why" data-width="1920" data-height="1080">
+    <h1 class="why-t clip" id="why-l0" data-start="0.25" data-duration="3.15"><span class="w">Every</span> <span class="w">discovery</span> <span class="w">begins</span> <span class="w">with</span> <span class="w a">seeing</span> <span class="w">something</span> <span class="w">new.</span></h1>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#why-l0 .w",{opacity:0,y:34,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.7,ease:"expo.out",stagger:.075},0.25);
+    tl.to("#why-l0",{opacity:0,y:-24,duration:.35,ease:"power2.in"},3.02);
+    window.__timelines["why"] = tl;
+  </script>
+</template>

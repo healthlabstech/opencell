@@ -1,0 +1,12 @@
+OpenCell
+Copyright 2026 Health Labs (https://www.healthlabs.tech/)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+OpenCell is an independent project. It is not made, endorsed or supported by Google.
+CellGemma is a model from Google DeepMind, released under the Apache License, Version 2.0:
+https://huggingface.co/google/cellgemma-e4b
+
+Third-party software used by the interface: three.js (MIT), Inter (SIL OFL 1.1) and Instrument Serif (SIL OFL 1.1) through
+the Fontsource packages. The server uses PyTorch, Transformers, FastAPI and others under their own licences.
+Public data shown in the interface comes from NCBI (through MyGene.info), under its terms of use.

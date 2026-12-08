@@ -1,0 +1,81 @@
+# The hosted site on one NVIDIA GPU machine: web (static files and the /gateway proxy), the gateway, and the model.
+# Only "web" is reachable from outside this stack. Values come from the environment (Dokploy's Environment tab);
+# see opencell.env.example. Steps are in README.md next to this file.
+services:
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3090}:8080"   # this machine only, for checks over SSH
+    depends_on:
+      - gateway
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/config.js"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - default
+      - dokploy-network
+
+  gateway:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.gateway
+    restart: unless-stopped
+    environment:
+      GATEWAY_GOOGLE_CLIENT_ID: ${GATEWAY_GOOGLE_CLIENT_ID:-}
+      GATEWAY_SECRET: ${GATEWAY_SECRET:?set GATEWAY_SECRET (at least 32 characters, never change it)}
+      GATEWAY_BACKENDS: ${GATEWAY_BACKENDS:-http://model:8811}
+      GATEWAY_BACKEND_KEY: ${CELLGEMMA_API_KEY:?set CELLGEMMA_API_KEY}
+      GATEWAY_ORIGINS: ${SITE_ORIGIN:-https://opencell.healthlabs.tech}
+      GATEWAY_IP_HEADER: cf-connecting-ip     # Cloudflare puts the visitor's address here
+      GATEWAY_FREE_RUNS: ${GATEWAY_FREE_RUNS:-5}
+      GATEWAY_DEVICE_RUNS: ${GATEWAY_DEVICE_RUNS:-5}
+      GATEWAY_IP_RUNS_PER_DAY: ${GATEWAY_IP_RUNS_PER_DAY:-30}
+      GATEWAY_QUEUE_MAX: ${GATEWAY_QUEUE_MAX:-60}
+      GATEWAY_LEARN: ${GATEWAY_LEARN:-1}
+    volumes:
+      - gateway-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8800/config', timeout=4)"]
+      interval: 15s
+      timeout: 6s
+      retries: 3
+
+  model:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.model
+    restart: unless-stopped
+    environment:
+      CELLGEMMA_API_KEY: ${CELLGEMMA_API_KEY:?set CELLGEMMA_API_KEY}
+      CELLGEMMA_MAX_QUEUE: ${CELLGEMMA_MAX_QUEUE:-2}
+      HF_HOME: /models
+      HF_HUB_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    volumes:
+      - ${MODELS_DIR:?set MODELS_DIR to the folder that holds the Hugging Face model cache}:/models
+    shm_size: 2gb
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request,sys; sys.exit(0 if json.load(urllib.request.urlopen('http://127.0.0.1:8811/health', timeout=4)).get('ok') else 1)"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 10m
+
+networks:
+  dokploy-network:
+    external: true
+
+volumes:
+  gateway-data:

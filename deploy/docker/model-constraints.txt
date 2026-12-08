@@ -1,0 +1,7 @@
+# The versions the model server was tested with. Newer transformers releases fetch extra GPU kernels from the internet
+# at load time, which fails when the server runs offline.
+transformers==5.5.3
+huggingface_hub==1.23.0
+tokenizers==0.22.2
+accelerate==1.16.0
+safetensors==0.8.0

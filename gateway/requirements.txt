@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+httpx
+pyjwt[crypto]
+pydantic>=2
+pytest
+pytest-asyncio

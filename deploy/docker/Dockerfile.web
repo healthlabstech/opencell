@@ -1,0 +1,15 @@
+# The static site, built from this repository and served by nginx. Build context: the repository root.
+FROM node:24-alpine AS build
+WORKDIR /src
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+RUN npm run build
+
+FROM nginxinc/nginx-unprivileged:stable-alpine
+COPY deploy/docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY deploy/docker/security-headers.conf /etc/nginx/security-headers.conf
+COPY --from=build /src/dist /usr/share/nginx/html
+# tells the pages where the gateway is: on the same site, under /gateway
+COPY deploy/docker/config.js /usr/share/nginx/html/config.js
+EXPOSE 8080

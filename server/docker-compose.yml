@@ -1,0 +1,23 @@
+# UNTESTED in this repository (see Dockerfile). Set the values you want in your shell or in a .env file next to this one.
+services:
+  cellgemma:
+    build: .
+    ports: ["${CELLGEMMA_PUBLISH:-127.0.0.1}:8811:8811"]   # 127.0.0.1 keeps it private to this machine; set CELLGEMMA_PUBLISH to a private address to share it
+    environment:
+      CELLGEMMA_API_KEY: ${CELLGEMMA_API_KEY:-}
+      CELLGEMMA_CORS: ${CELLGEMMA_CORS:-}
+      CELLGEMMA_RATE_PER_MIN: ${CELLGEMMA_RATE_PER_MIN:-}
+      CELLGEMMA_MAX_QUEUE: ${CELLGEMMA_MAX_QUEUE:-}
+      CELLGEMMA_TRUST_PROXY: ${CELLGEMMA_TRUST_PROXY:-}
+      CELLGEMMA_SHARE_DIR: ${CELLGEMMA_SHARE_DIR:-}
+    volumes:
+      - models:/models
+      - shares:/data
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+    restart: unless-stopped
+volumes:
+  models:
+  shares:
