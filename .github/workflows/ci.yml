@@ -16,7 +16,7 @@ jobs:
       - run: node scripts/build-pages.mjs && git diff --exit-code -- app simulations benchmarks privacy
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --project=desktop --project=mobile
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with: { name: playwright-results, path: test-results }
   gateway:
