@@ -1,5 +1,5 @@
 # torch (a CUDA build) is expected to be installed already.
-transformers>=5.5
+transformers>=5.26.0
 accelerate
 safetensors
 huggingface_hub
