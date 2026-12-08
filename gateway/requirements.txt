@@ -2,6 +2,6 @@ fastapi
 uvicorn[standard]
 httpx
 pyjwt[crypto]
-pydantic>=2
+pydantic>=2.14.4
 pytest
 pytest-asyncio
