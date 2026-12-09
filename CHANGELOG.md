@@ -5,6 +5,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ## [Unreleased]
 
 ### Added
+- Copy a link to a treatment setup, and open a link to fill the form (it never runs by itself). Thanks to @lb1192176991-lab.
 - Search and link previews: a title, description, canonical address, structured data and its own preview picture for every page, a page-not-found page and one-day caching for pictures.
 - A CellGemma guide page at `/cellgemma/`.
 - Docker and Cloudflare Tunnel deployment files in `deploy/docker/`, with plain http redirected to https.

@@ -221,6 +221,51 @@ export function describeForm(f) {
   return f.text || "";
 }
 
+/* ------------------------------------------------------------------ share a setup as a link */
+
+/** URL params describing a form. Only the treatment travels in the link — never a key or a server address. */
+export function formToParams(f) {
+  const p = new URLSearchParams();
+  if (!f) return p;
+  if (f.dataset) p.set("dataset", f.dataset);
+  if (f.kind) p.set("kind", f.kind);
+  const cell = Number(f.cell);
+  if (Number.isInteger(cell) && cell > 1) p.set("cell", String(cell));
+  if (f.kind === "drug") {
+    if ((f.name || "").trim()) p.set("name", f.name.trim());
+    if ((f.smiles || "").trim()) p.set("smiles", f.smiles.trim());
+    if ((f.concentration || "").trim()) p.set("concentration", f.concentration.trim());
+  } else if (f.kind === "gene") {
+    if ((f.genes || "").trim()) p.set("genes", f.genes.trim());
+  } else if (f.kind === "cytokine") {
+    if ((f.gene || "").trim()) p.set("gene", f.gene.trim());
+  } else if (f.kind === "clinical") {
+    if ((f.text || "").trim()) p.set("text", f.text.trim());
+  }
+  return p;
+}
+
+/**
+ * A form from shared-link params, or null when they do not describe a runnable setup.
+ * Unknown parameters and invalid values are ignored: the kind must be one of the four,
+ * the dataset must exist and match the kind, and the control cell is clamped to the
+ * dataset's real cells.
+ */
+export function formFromParams(params, datasets = []) {
+  const kind = params.get("kind");
+  if (!POKES.some((x) => x.kind === kind)) return null;
+  const dataset = datasets.find((d) => d.name === params.get("dataset") && d.kind === kind);
+  if (!dataset) return null;
+  const f = { kind, dataset: dataset.name, cell: 1, name: "", smiles: "", concentration: "", genes: "", gene: "", text: "", seed: "" };
+  const cell = Number(params.get("cell"));
+  f.cell = Math.min(Math.max(1, Number.isInteger(cell) ? cell : 1), dataset.cells || 1);
+  if (kind === "drug") { f.name = params.get("name") || ""; f.smiles = params.get("smiles") || ""; f.concentration = params.get("concentration") || ""; }
+  if (kind === "gene") f.genes = params.get("genes") || "";
+  if (kind === "cytokine") f.gene = params.get("gene") || "";
+  if (kind === "clinical") f.text = params.get("text") || "";
+  return f;
+}
+
 /* ---------------------------------------------------------------- what a result means, and taking it away */
 
 const list = (names) => names.length <= 1 ? names.join("") : names.length === 2 ? `${names[0]} and ${names[1]}` : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;

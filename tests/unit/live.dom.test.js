@@ -572,3 +572,54 @@ describe("sharing a run (opt-in)", () => {
     expect(q("[name=share-consent]").checked).toBe(false); expect(t.api.share).not.toHaveBeenCalled();
   });
 });
+
+describe("sharing a setup as a link", () => {
+  it("a shared link fills the form without running", async () => {
+    history.pushState({}, "", "/?dataset=k562&kind=gene&genes=MYC%20TP53&cell=2");
+    try {
+      await live.enter(); await flush();
+      expect(q("select[name=dataset]").value).toBe("k562");
+      expect(q("input[name=genes]").value).toBe("MYC TP53");
+      expect(q("input[name=cell]").value).toBe("2");
+      expect(q(".run").textContent).toMatch(/Run on the model/);
+      expect(api.predict).not.toHaveBeenCalled();
+    } finally { history.pushState({}, "", "/"); }
+  });
+
+  it("a shared link with bad values falls back to the preset", async () => {
+    history.pushState({}, "", "/?dataset=zzz&kind=drug&cell=999");
+    try {
+      await live.enter(); await flush();
+      expect(q("select[name=dataset]").value).toBe("tahoe");
+      expect(q("input[name=name]").value).toBe("Panobinostat");
+      expect(api.predict).not.toHaveBeenCalled();
+    } finally { history.pushState({}, "", "/"); }
+  });
+
+  it("copy link on the form puts the setup in the URL", async () => {
+    const copy = vi.fn(async () => {});
+    setup({}, { copy });
+    await live.enter(); await flush();
+    q("[data-link]").click(); await flush();
+    expect(copy).toHaveBeenCalledTimes(1);
+    const u = new URL(copy.mock.calls[0][0]);
+    expect(u.searchParams.get("dataset")).toBe("tahoe");
+    expect(u.searchParams.get("kind")).toBe("drug");
+    expect(u.searchParams.get("name")).toBe("Panobinostat");
+    expect(u.searchParams.get("concentration")).toBe("0.5 uM");
+    expect(u.toString()).not.toMatch(/key|base|api/i);
+    expect(q("[data-link]").textContent).toBe("Copied");
+  });
+
+  it("copy link appears on the result too", async () => {
+    const copy = vi.fn(async () => {});
+    setup({}, { copy });
+    await live.enter(); await flush();
+    submit(); await flush(); await settle();
+    const btn = q(".runsum [data-link]");
+    expect(btn).toBeTruthy();
+    btn.click(); await flush();
+    expect(copy).toHaveBeenCalledTimes(1);
+    expect(new URL(copy.mock.calls[0][0]).searchParams.get("kind")).toBe("drug");
+  });
+});
