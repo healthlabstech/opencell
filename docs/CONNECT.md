@@ -14,7 +14,7 @@ CellGemma (`google/cellgemma-e4b`) is free to download under Apache-2.0. It is f
 
 | Path | Status |
 | --- | --- |
-| Server on an NVIDIA GB10 machine (121 GB), explorer on a Mac over a private network | Run end to end with the real model. This is the path used to build the project. |
+| Server on an NVIDIA GPU machine, explorer on a Mac over a private network | Run end to end with the real model. This is the path used to build the project. |
 | API logic with a stand-in model (all routes, key, CORS list, rate limit, queue cap, sharing) | Automated tests pass. |
 | `server/start.sh` on a clean machine | Only the "PyTorch is missing" message was run (on a Mac). The full install was **not** run on a clean machine. |
 | Docker image and compose file | Written, **never built or run**. Treat as a starting point. |
@@ -136,7 +136,7 @@ Prices below are **indicative** and come from provider pages and third-party art
 
 Not found: current prices for Netweb, Krutrim, Tata TIR and Yotta.
 
-**What fits.** The weights are about 16 GB in bf16. A 24 GB card (L4, A10, 4090) is the smallest sensible size and has not been tested with this server. Prompts are long (about 8,000 tokens) and generation is memory-bandwidth bound, so speed depends on the card's memory bandwidth. An NVIDIA GB10 machine measured about 13.7 tokens per second. A cheaper card may be faster or slower: measure before you promise anyone a speed.
+**What fits.** The weights are about 16 GB in bf16. A 24 GB card (L4, A10, 4090) is the smallest sensible size and has not been tested with this server. Prompts are long (about 8,000 tokens) and generation is memory-bandwidth bound, so speed depends on the card's memory bandwidth. The machine used to build this measured about 13.7 tokens per second. A cheaper card may be faster or slower: measure before you promise anyone a speed.
 
 **A suggested order for a first try**
 1. Try E2E Networks with an L4 or a 24 GB card. Hourly, rupees, easy to stop.

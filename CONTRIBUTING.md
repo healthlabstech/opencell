@@ -44,6 +44,7 @@ cd server && python -m pytest -m "not live and not network"
 - Commit messages: one short line saying what changes for the user or developer, then why, if it is not obvious.
 - A pull request needs green CI and a maintainer's review. We squash on merge.
 - Pages other than the landing page and the CellGemma guide are generated: edit `scripts/build-pages.mjs`, then run `node scripts/build-pages.mjs` and commit the output.
+- Page titles, descriptions and link-preview cards are in `scripts/seo.mjs`. After changing one, run `node scripts/build-pages.mjs` (and `node scripts/build-og.mjs` for a card). The landing page and the guide are edited by hand to match; `npm test` tells you what is out of step.
 - No GPU? The interface tests use stand-in servers, so most work needs none.
 
 ## Releases

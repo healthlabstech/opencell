@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /gateway/
 
 Sitemap: https://opencell.healthlabs.tech/sitemap.xml

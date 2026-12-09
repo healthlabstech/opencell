@@ -717,7 +717,7 @@ a.mrow:hover:not(.on) { background: var(--soft); } .mrow.soon { opacity: .6; }
 @media (max-width: 700px) { .cs-call { padding: 0 12px 0 8px; } }
 
 /* ---------- Figma v3-5: Models ---------- */
-.modelist.card h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 21px; }
+.modelist.card h1 { margin: 0; font-size: 17px; font-weight: 600; line-height: 21px; }
 .modelist .body { margin: 7px 0 22px; font-size: 12px; line-height: 15px; color: #6E6E73; }
 .modelist .mrow { align-items: flex-start; height: 64px; margin: 0 -8px 12px; padding: 14px 12px 0; border-radius: 10px; gap: 12px; }
 .modelist .mrow.on { background: #E8F0FE; }

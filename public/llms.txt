@@ -7,6 +7,7 @@
 - [Home](https://opencell.healthlabs.tech/): what OpenCell is, how it works, credits and FAQ
 - [Try it](https://opencell.healthlabs.tech/app/): run CellGemma on a real control cell and see which genes move
 - [Models](https://opencell.healthlabs.tech/models/): what CellGemma takes in and gives back, and how to connect your own model
+- [Simulations](https://opencell.healthlabs.tech/simulations/): two published, lab-checked examples of what CellGemma can do, shown in 3D
 - [Reported benchmarks](https://opencell.healthlabs.tech/benchmarks/): where CellGemma is strong and weak, as reported by Google (preprint, not peer reviewed)
 - [Privacy](https://opencell.healthlabs.tech/privacy/): what the hosted service keeps and what it does not
 

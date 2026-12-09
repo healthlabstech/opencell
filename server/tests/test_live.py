@@ -47,7 +47,7 @@ def test_health_says_the_model_is_loaded_on_the_gpu(http):
     h = http.get("/health").json()
     assert h["ok"] is True and h["error"] is None
     assert h["model"] == "google/cellgemma-e4b" and h["dtype"] == "bfloat16"
-    assert h["device"].startswith("cuda") and "GB10" in h["gpu"]
+    assert h["device"].startswith("cuda") and h["gpu"]
     assert "Research use only" in h["notice"]
 
 
@@ -126,7 +126,7 @@ def test_decoder_output_has_both_signs_and_is_finite(panobinostat):
     assert ups == sorted(ups, reverse=True)
 
 
-def test_speed_is_sensible_for_a_gb10(panobinostat):
+def test_speed_is_sensible_on_a_gpu(panobinostat):
     assert panobinostat["tokens_per_second"] and panobinostat["tokens_per_second"] > 1
     assert panobinostat["seconds"]["total"] < 300
 
