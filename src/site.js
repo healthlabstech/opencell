@@ -11,7 +11,7 @@ export function siteConfig(win = typeof window !== "undefined" ? window : {}) {
 }
 
 export function footerHtml(repo = REPO_URL) {
-  return `<footer class="foot" data-testid="footer"><span>© <a href="${CREDIT_URL}" target="_blank" rel="noopener">Health Labs</a> · Open source, Apache-2.0</span>
+  return `<footer class="foot" data-testid="footer"><span class="fl"><span class="mark" aria-hidden="true"></span><span>© <a href="${CREDIT_URL}" target="_blank" rel="noopener">Health Labs</a> · Open source, Apache-2.0</span></span>
     <nav aria-label="Footer"><a href="/simulations/">Simulations</a><a href="/benchmarks/">Reported benchmarks</a><a href="/privacy/">Privacy</a><a href="${repo}" target="_blank" rel="noopener">GitHub</a><a href="${MODEL_URL}" target="_blank" rel="noopener">CellGemma by Google DeepMind</a></nav>
     <span class="rs">Research use only. Not for diagnosis or patient care.</span></footer>`;
 }

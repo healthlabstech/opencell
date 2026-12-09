@@ -57,7 +57,7 @@ function explorer({ page, title, desc, status, side = "", cls = "" }) {
         ${status ? `<span class="note-pill" id="status" data-tone="wait" title="Checking the model server"><i></i><span>Checking the model…</span></span>` : ""}
         <span class="usage" id="usage" data-testid="usage" hidden><i></i><span></span></span>
         <button class="ghost" id="signout" hidden>Sign out</button>
-        <button class="ghost" id="aboutBtn">About</button>
+        <button class="ghost" id="aboutBtn" type="button" aria-label="About OpenCell" title="About OpenCell"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.4" r="1.3"/><path d="M12 10.9v6.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       </div>
     </header>
 

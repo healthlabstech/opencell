@@ -242,3 +242,35 @@ body::before { content: ""; position: fixed; inset: -10%; z-index: -1; pointer-e
   background: rgba(255, 255, 255, .62); border: 1.2px solid rgba(255, 255, 255, .95); box-shadow: var(--glass-ring); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; }
 .player button.play:hover { background: rgba(255, 255, 255, .85); }
 .player button.play svg { width: 18px; height: 18px; margin: 0; fill: var(--ink); }
+
+/* ---------- See one change: drag across one cell, before and after ---------- */
+.glass { background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--glass-edge); box-shadow: var(--glass-ring); border-radius: 20px; }
+.ba-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.ba { position: relative; overflow: hidden; aspect-ratio: 5 / 4; background: #F3F3F3; touch-action: pan-y; cursor: ew-resize; user-select: none; --p: 40%; }
+.ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.ba .ba-a { clip-path: inset(0 0 0 var(--p)); }
+.ba-tag { position: absolute; top: 14px; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600; background: rgba(255, 255, 255, .72); border: 1.2px solid #fff; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); white-space: nowrap; pointer-events: none; }
+.ba-tag.l { left: 14px; } .ba-tag.r { right: 14px; }
+.ba::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.ba-h { position: absolute; top: 50%; left: var(--p); z-index: 2; width: 52px; height: 52px; margin: -26px 0 0 -26px; padding: 0; border-radius: 50%; border: 1.2px solid #fff; background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); box-shadow: 0 0 0 1px rgba(29, 29, 31, .08); color: var(--ink); display: grid; place-items: center; cursor: ew-resize; }
+.ba-h svg { width: 22px; height: 22px; }
+.ba-h:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.ba-list { padding: 28px; display: flex; flex-direction: column; }
+.ba-t { margin: 0 0 16px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .01em; }
+.ba-list ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.ba-list li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 52px; align-items: center; gap: 12px; font-size: 14px; }
+.ba-list li span { font-weight: 600; }
+.ba-list li i { height: 6px; border-radius: 3px; background: rgba(29, 29, 31, .07); position: relative; overflow: hidden; }
+.ba-list li i::after { content: ""; position: absolute; inset: 0; width: calc(var(--w) * var(--k, .5)); border-radius: 3px; background: var(--coral); }
+.ba-list li.down i::after { background: var(--teal); }
+.ba-list li b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ba-list li.up b { color: var(--coral); } .ba-list li.down b { color: var(--teal); }
+.ba-n { margin: 22px 0 18px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.ba-list .btn { margin-top: auto; align-self: flex-start; }
+@media (max-width: 900px) { .ba-grid { grid-template-columns: 1fr; } .ba-tag { font-size: 11.5px; height: 28px; padding: 0 10px; } }
+
+/* phones: the vertical reel */
+@media (max-width: 720px) {
+  .player.tall { aspect-ratio: 9 / 16; max-width: 420px; margin-inline: auto; }
+  .player.tall > img, .player.tall video { object-fit: cover; }
+}
