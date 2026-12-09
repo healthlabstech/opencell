@@ -118,6 +118,10 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
     return `<label><span class="lt">Treatment name</span><input name="text" value="${esc(f.text)}" autocomplete="off" /></label>`;
   }
 
+  // a quick start shows as selected while the form still matches it, and lets go the moment you change something
+  const presetOn = (p) => { const f = S.form, q = p.pert; if (!f || f.kind !== q.kind || f.dataset !== p.dataset) return false;
+    return q.kind === "drug" ? f.name === q.name && f.concentration === q.concentration : q.kind === "gene" ? f.genes === (q.gene || (q.genes || []).join(" ")) : false; };
+  const markPresets = () => side.querySelectorAll("[data-preset]").forEach((b) => { const on = presetOn(PRESETS.find((x) => x.id === b.dataset.preset)); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
   function form() {
     const n = cells();
     const pokes = pokeAvailability(S.datasets);
@@ -125,7 +129,7 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
     const note = CONTROL_NOTE[S.form.dataset] || cellTypeLine(S.form.dataset);
     return `<form class="lf" id="lf" novalidate>
       <div class="label">Quick starts</div>
-      <div class="presets" role="group" aria-label="Starting points">${PRESETS.map((p) => `<button type="button" data-preset="${p.id}" title="${esc(p.note)}"><b>${esc(p.label)}</b><small>${esc(p.note)}</small></button>`).join("")}</div>
+      <div class="presets" role="group" aria-label="Starting points">${PRESETS.map((p) => `<button type="button" data-preset="${p.id}" title="${esc(p.note)}" aria-pressed="${presetOn(p)}"${presetOn(p) ? ' class="on"' : ""}><b>${esc(p.label)}</b><small>${esc(p.note)}</small></button>`).join("")}</div>
       <div class="label">1&nbsp;&nbsp;Treatment</div>
       <div class="pokes" role="radiogroup" aria-label="Kind of treatment" data-testid="pokes">${pokes.map((p) => `<button type="button" class="poke" role="radio" data-poke="${p.kind}" aria-checked="${S.form.kind === p.kind}"${p.available ? "" : ` disabled aria-disabled="true" title="${esc(p.reason)}"`}>
         <b>${esc(p.label)}</b><small>${esc(p.line)}</small>${p.available ? "" : `<em>${esc(p.reason)}</em>`}</button>`).join("")}</div>
@@ -148,8 +152,8 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
     const usual = S.typical >= 90 ? `about ${Math.round(S.typical / 60)} minutes` : S.typical >= 40 ? "about a minute" : "under a minute";
     return `<div class="receipt run-card" role="status" aria-live="polite" aria-busy="true">
       <div class="rc-head"><b>${queued ? "Waiting for a free model server" : "The model is writing its answer"}</b><button class="ghost" type="button" data-cancel>Stop</button></div>
-      <div class="pbar${queued ? " ind" : ""}" role="progressbar" aria-label="${queued ? "Waiting in line" : "Estimated progress"}" aria-valuemin="0" aria-valuemax="100"${queued ? "" : ` aria-valuenow="${pct}"`}><i${queued ? "" : ` style="width:${pct}%" data-bar`}></i></div>
-      <p class="muted">${queued ? `<span data-queue>${esc(queueText(S.queue))}</span> ` : ""}<span data-elapsed>0 s</span> · ${queued ? "Once it starts, a run takes " : "Usually "}${usual}. The bar is an estimate.</p></div>`;
+      <div class="pbar${queued ? " ind" : ""}" role="progressbar" aria-label="${queued ? "Waiting in line" : "Progress"}" aria-valuemin="0" aria-valuemax="100"${queued ? "" : ` aria-valuenow="${pct}"`}><i${queued ? "" : ` style="width:${pct}%" data-bar`}></i></div>
+      <p class="muted">${queued ? `<span data-queue>${esc(queueText(S.queue))}</span> ` : ""}<span data-elapsed>0 s</span> · ${queued ? "Once it starts, a run takes " : "Usually "}${usual}.</p></div>`;
   }
 
   const SHOW = 5;
@@ -161,8 +165,8 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
     return `<div class="card runsum" data-testid="runsum"><h2>This run</h2>
       ${item("Treatment", describeTreatment(r).replace(/(\d) uM\b/g, "$1 µM"))}${item("Assay", DATASET_LABEL[r.dataset] || r.dataset)}${item("Cell", `${CONTROL_LINE[r.dataset] || cellTypeLine(r.dataset)}, control cell ${r.cell_idx + 1}`)}${item("Time", `${Math.round(r.seconds?.total ?? r.seconds?.generate ?? 0)} seconds`)}
       ${r.control ? `<div class="kv" data-testid="control"><span>Real control cell</span><b>${esc(r.control.cell_id)}</b><p class="top-genes">Its most active genes: ${esc((r.control.top_genes || []).slice(0, 5).join(", "))}.</p></div>` : ""}
-      ${r.truncated ? `<p class="note">The model was stopped early to keep this quick. These are the genes it ranked first, not its full list.</p>` : ""}
-      <p class="honest">A prediction, not a lab result.</p>
+      ${r.truncated ? `<p class="note">The model stopped early at its length limit, so the genes it listed first are shown.</p>` : ""}
+      <p class="honest" data-testid="honest">This is a prediction from the model, not a result measured in a lab.</p>
       <button class="btn-line" type="button" data-change-treatment>Change treatment</button></div>`;
   }
 
@@ -386,7 +390,7 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
     if (t.name === "share-consent") { S.share.consent = t.checked; return; }
     if (t.name === "share-note") { S.share.note = t.value; return; }
     if (!S.form || !t.name) return;
-    S.form[t.name] = t.value;
+    S.form[t.name] = t.value; markPresets();
   });
   side.addEventListener("change", (ev) => {
     const t = ev.target;
