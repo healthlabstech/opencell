@@ -10,6 +10,8 @@ const launchOptions = {
   args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--enable-webgl"],
 };
 
+const PORT = Number(process.env.E2E_PORT || 4331);   // set it if something else already uses the port
+
 export default defineConfig({
   testDir: "tests/e2e",
   timeout: 90000,
@@ -19,10 +21,10 @@ export default defineConfig({
   retries: 0,
   reporter: [["list"]],
   outputDir: "test-results",
-  use: { baseURL: "http://localhost:4331", trace: "off", screenshot: "off" },
+  use: { baseURL: `http://localhost:${PORT}`, trace: "off", screenshot: "off" },
   webServer: {
-    command: "npx vite build && npx vite preview --port 4331 --strictPort",
-    url: "http://localhost:4331", reuseExistingServer: true, timeout: 120000,
+    command: `npx vite build && npx vite preview --port ${PORT} --strictPort`,
+    url: `http://localhost:${PORT}`, reuseExistingServer: !process.env.CI, timeout: 120000,
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, launchOptions }, testIgnore: /mobile\.spec\.js/ },

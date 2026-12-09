@@ -676,7 +676,10 @@ a.mrow:hover:not(.on) { background: var(--soft); } .mrow.soon { opacity: .6; }
 .live-3 .formcard > .step, .live-3 .formcard > .connbar { display: none; }
 .live-3 .formcard > h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 21px; letter-spacing: -.005em; }
 .live-3 .formcard > .body { margin: 5px 0 0; font-size: 12px; line-height: 15px; color: #6E6E73; }
-.live-3 .formcard > .receipt:not(.run-card) { display: none; }
+.live-3 .formcard > .receipt:not(.run-card):not(.err) { display: none; }
+.live-3 .formcard > .receipt.err { margin: 14px 0 0; background: #FFF4F2; border: 1px solid #F3D3CD; }
+/* your own server: keep the way to change or forget it (the hosted line is in the top bar instead) */
+.live-3 .formcard > .connbar.own { display: block; margin: 8px 0 0; }
 .live-3 .lf { display: grid; grid-template-columns: 1fr 1fr; align-content: start; margin: 0; gap: 0 16px; width: min(356px, 100%); }
 .live-3 .lf > * { grid-column: 1 / -1; }
 .live-3 .lf > .half { grid-column: 1; } .live-3 .lf > .half + .cellrow { grid-column: 2; }

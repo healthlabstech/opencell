@@ -10,7 +10,7 @@ test.describe("the published examples", () => {
     await expect(page.locator("#rail .ex")).toHaveCount(2);
     await expect(page.locator("#rail .ex.live")).toHaveCount(0);
     await expect(page.locator("#title")).toContainText("hidden tumour");
-    await expect(page.locator("header .brand")).toContainText("CellGemma");
+    await expect(page.locator("header .brand")).toContainText("OpenCell");
     expect(errs).toEqual([]);
   });
 
@@ -147,7 +147,7 @@ test.describe("dissecting the cell", () => {
   });
 
   test("parts that can be cut get Closed / Cut open, the others do not", async ({ page }) => {
-    await page.locator("#legend button[data-k=mito]").click();
+    await page.locator("#legend button[data-k=lyso]").click();
     await expect(page.locator("#modes button")).toHaveText(["Closed", "Cut open"]);
     await page.locator("#back").click();
     await page.locator("#legend button[data-k=golgi]").click();

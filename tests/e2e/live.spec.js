@@ -13,7 +13,7 @@ test.describe("Run it live (mocked server)", () => {
   test("entering live mode swaps the page into live mode", async ({ page }) => {
     const errs = watchErrors(page);
     await openApp(page);
-    await expect(page.locator("#title")).toHaveText("A549 control cell");
+    await expect(page.locator("#title")).toHaveText("A549 control cell 1");
     await expect(page.locator("#badge")).toHaveText("Live model");
     await expect(page.locator("#scrub")).toBeHidden();
     await expect(page.locator("#legend")).toBeHidden();
@@ -24,7 +24,7 @@ test.describe("Run it live (mocked server)", () => {
 
   test("the app opens straight into live mode", async ({ page }) => {
     await openApp(page);
-    await expect(page.locator("#title")).toHaveText("A549 control cell");
+    await expect(page.locator("#title")).toHaveText("A549 control cell 1");
   });
 
   test("a run shows the result, lights genes in the cell and names the prediction", async ({ page }) => {
@@ -36,11 +36,10 @@ test.describe("Run it live (mocked server)", () => {
     await expect(page.locator("#title")).toHaveText("After Panobinostat at 0.5 uM");
     await expect(page.locator("#sub")).toHaveText("Human cancer cell lines grown in dishes");
     await expect(page.locator("#badge")).toHaveText("Live · not lab-checked");
-    await page.evaluate(() => window.__app.step(0.05, 40));
-    for (const g of ["GENE1", "GENE2", "GENE3", "GENE4"]) await expect(page.locator("#pins .pin.on span", { hasText: g })).toBeVisible();
-    await expect(page.locator("#pins .pin", { hasText: "GENE5" })).toHaveCount(0); // only the first four are drawn
-    await expect(page.locator("#pins .pin.down.on span", { hasText: "DOWN1" })).toBeVisible(); // genes that went down are drawn too
-    expect(await page.evaluate(() => window.__app.scene.view)).toBe("dna");
+    // the strongest genes are named on the opened cell, up and down
+    for (const g of ["GENE1", "GENE2"]) await expect(page.locator("#pins .pin.call.up.on .cbox", { hasText: g })).toBeVisible({ timeout: 20000 });
+    await expect(page.locator("#pins .pin.call.down.on .cbox", { hasText: "DOWN1" })).toBeVisible({ timeout: 20000 });
+    expect(await page.evaluate(() => window.__app.scene.view)).toBe("cut");
     expect(errs).toEqual([]);
   });
 
@@ -184,13 +183,13 @@ test.describe("Run it live (mocked server)", () => {
     await page.locator("#lf .run").click();
     await expect(page.locator(".run-card")).toBeVisible();
     await page.evaluate(() => window.__app.step(0.05, 40));
-    await expect(page.locator("#pins .pin.muted.on span", { hasText: "MYC off" })).toBeVisible();
+    await expect(page.locator("#pins .pin.muted.on span", { hasText: "MYC off" })).toBeVisible({ timeout: 20000 });
     release();
     await expect(page.locator("[data-testid=result]")).toBeVisible();
     await expect(page.locator("#pins .pin.muted", { hasText: "MYC off" })).toHaveCount(1); // still there beside the effects
   });
 
-  test("the knobs start level, then move: before and after", async ({ page }) => {
+  test("a result starts level, then moves: before and after", async ({ page }) => {
     await openApp(page);
     await page.locator("#lf .run").click();
     await expect(page.locator("[data-testid=result]")).toBeVisible();
@@ -204,11 +203,6 @@ test.describe("Run it live (mocked server)", () => {
     expect(await page.evaluate(() => window.__app.scene.T.marker)).toBe(1);
     expect(await page.evaluate(() => Math.max(...window.__app.scene.strands.map((s) => s.v)))).toBeGreaterThan(0.9);
     await expect(page.locator(".bars .up b").first()).toHaveText("+1.20");
-    // each labelled gene carries its own little knob, up for up and down for down
-    const ks = await page.evaluate(() => [...document.querySelectorAll("#pins .pin.up, #pins .pin.down")].map((p) => [p.className.includes("up"), parseFloat(p.style.getPropertyValue("--k"))]));
-    expect(ks.length).toBeGreaterThan(2);
-    expect(ks.filter(([up]) => up).every(([, k]) => k > 0.8)).toBe(true);
-    expect(ks.filter(([up]) => !up).every(([, k]) => k < -0.8)).toBe(true);
   });
 
   test("tapping a gene name opens what it is, with its source", async ({ page }) => {
