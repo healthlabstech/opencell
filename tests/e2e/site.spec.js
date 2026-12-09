@@ -1,41 +1,42 @@
 import { test, expect } from "@playwright/test";
 import { watchErrors, mockApi } from "./helpers.js";
 
-const PAGES = [["/", "landing"], ["/app/", "app"], ["/simulations/", "simulations"], ["/benchmarks/", "benchmarks"], ["/privacy/", "privacy"]];
+const PAGES = [["/", "landing"], ["/app/", "app"], ["/simulations/", "simulations"], ["/benchmarks/", "benchmarks"], ["/privacy/", "privacy"], ["/cellgemma/", "cellgemma"]];
 
 test.describe("the landing page", () => {
-  test("shows the two calls to action and the sample video", async ({ page }) => {
+  test("shows the two calls to action and plays the launch film only when asked", async ({ page }) => {
     const errs = watchErrors(page);
     await page.goto("/");
-    await expect(page.locator("h1")).toContainText("See what a treatment does to a");
+    await expect(page.locator("h1")).toContainText("Ask a cell a question");
     await expect(page.locator("[data-testid=cta-try]")).toHaveAttribute("href", "/app/");
     await expect(page.locator("[data-testid=cta-github]")).toHaveAttribute("href", /github\.com\/healthlabstech\/opencell/);
-    await expect(page.locator("#demo source")).toHaveAttribute("src", "/media/demo.mp4");
-    expect((await page.request.get("/media/demo.mp4")).status()).toBe(200);
-    expect((await page.request.get("/media/demo-poster.jpg")).status()).toBe(200);
+    await expect(page.locator("[data-player] video")).toHaveCount(0);
+    await page.locator("[data-player] button.play").click();
+    await expect(page.locator("[data-player] video")).toHaveAttribute("src", "/media/launch.mp4");
+    for (const f of ["launch.mp4", "launch-reel.mp4", "launch-poster.webp", "launch-reel-poster.jpg"]) {
+      expect((await page.request.get(`/media/${f}`)).status()).toBe(200);
+    }
     expect(errs).toEqual([]);
   });
 
-  test("shows every capability, the benchmark section, the three ways to run it and the FAQ", async ({ page }) => {
+  test("has every section, the three ways to run it and a working FAQ", async ({ page }) => {
     await page.goto("/");
-    for (const t of ["A 3D cell that responds", "Four kinds of treatment", "Gene cards", "Results you can take with you", "What the answer means", "Fair queue, no setup"]) {
-      await expect(page.getByRole("heading", { name: t })).toBeAttached();
+    for (const id of ["why", "how", "see", "models", "benchmarks", "ways", "credits", "faq"]) {
+      await expect(page.locator(`#${id} h2`).first()).toBeAttached();
     }
-    await expect(page.locator("#benchChart .brow")).toHaveCount(9);
-    await expect(page.locator(".way")).toHaveCount(3);
+    await expect(page.locator("#ways .card")).toHaveCount(3);
     await expect(page.locator(".faq details")).toHaveCount(7);
     await page.locator(".faq summary").first().click();
     await expect(page.locator(".faq details").first()).toHaveAttribute("open", "");
   });
 
-  test("keeps its promises small: no invented numbers, no learning notes, no 3D code", async ({ page }) => {
+  test("keeps its promises small: no invented numbers, no learning notes, no app code", async ({ page }) => {
     const reqs = []; page.on("request", (r) => reqs.push(r.url()));
     await page.goto("/");
     const text = await page.locator("body").innerText();
     expect(text).not.toMatch(/from zero/i);
     expect(text).not.toMatch(/testimonial|trusted by/i);
-    expect(await page.locator("canvas").count()).toBe(0);
-    expect(reqs.some((u) => /\/main-[\w-]+\.js/.test(u) || /three/i.test(u))).toBe(false);
+    expect(reqs.some((u) => /\/main-[\w-]+\.js/.test(u))).toBe(false);
   });
 
   test("the Try it now button opens the app and the sign-in gate", async ({ page }) => {

@@ -63,8 +63,11 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
     if (S.ctl) S.ctl.abort();
     clearInterval(S.tick);
     onPoke?.(null);
-    if (!quiet && S.status === "running") { S.status = "idle"; render(); }
+    if (!quiet && S.status === "running") { S.status = "idle"; render(); restTitle(); }
   }
+
+  // the label over the cell must not go on saying "Asking the model" once nothing is being asked
+  const restTitle = () => { if (S.form) onLook?.(S.form.dataset, S.form.cell); };
 
   async function run() {
     const errs = checkForm(S.form, { cells: cells() });
@@ -83,7 +86,11 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
       const req = buildRequest(S.form);
       if (isHosted) req.top_n = 30;     // a fuller table for the download
       S.queue = null;
-      const resp = await api.predict({ ...req, include_prompt: details }, { signal: S.ctl.signal, onProgress: (p) => { S.queue = p; const m = side.querySelector("[data-queue]"); if (m) m.textContent = queueText(p); } });
+      const resp = await api.predict({ ...req, include_prompt: details }, { signal: S.ctl.signal, onProgress: (p) => {
+        const was = S.queue?.status; S.queue = p;
+        if (p.status !== was) { render(true); return; }     // waiting and running look different
+        const m = side.querySelector("[data-queue]"); if (m) m.textContent = queueText(p);
+      } });
       if (resp.seconds?.total > 5) S.typical = resp.seconds.total;
       S.result = resp; S.status = "done"; S.sentRequest = req; S.share = { status: "idle", consent: false, note: "" };
       onPoke?.(null);
@@ -93,7 +100,7 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
       S.phaseTimer = setTimeout(() => { S.after = true; onPhase?.(true); applyPhase(); }, 900);
     } catch (e) {
       if (e.kind === "cancelled") return;
-      S.status = "error"; S.error = e; onPoke?.(null);
+      S.status = "error"; S.error = e; onPoke?.(null); restTitle();
     } finally {
       clearInterval(S.tick);
     }
@@ -323,7 +330,7 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
       <p class="body">Reads a real cell and predicts which genes move.</p>`;
     const bar = !S.form || S.offline || C.open ? "" : isHosted
       ? `<p class="connbar" data-testid="connbar"><b>Hosted</b> by Health Labs · <span data-testid="runsleft">${api.runsLeft == null ? "" : `${api.runsLeft} of ${api.freeRuns} free runs left`}</span>${api.lastStatus?.queued ? ` · ${api.lastStatus.queued} in line` : ""}</p>`
-      : `<p class="connbar" data-testid="connbar">Connected to <b>${esc(api.base === "/api" ? "the built-in connection" : api.base)}</b> · <button type="button" class="link" data-change-server>Change</button></p>`;
+      : `<p class="connbar own" data-testid="connbar">Connected to <b>${esc(api.base === "/api" ? "the built-in connection" : api.base)}</b> · <button type="button" class="link" data-change-server>Change</button></p>`;
     const fit = `<div class="fit"><span>Research only</span><p>Predictions are hypotheses to test in a lab. They are not checked against a real experiment here, and the model is not for diagnosis or patient care.</p></div>`;
     let left, right = "";
     if (done && S.compare) { left = compareView(S.result); }

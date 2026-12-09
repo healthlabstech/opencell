@@ -8,7 +8,7 @@ const target = process.env.CELLGEMMA_UPSTREAM || "http://localhost:8811";
 const proxy = { "/api": { target, changeOrigin: true, rewrite: (p) => p.replace(/^\/api/, ""), timeout: 300000, proxyTimeout: 300000 } };
 
 export default defineConfig({
-  build: { target: "es2022", rollupOptions: { output: { manualChunks: { three: ["three"] } }, input: { main: resolve("index.html"), app: resolve("app/index.html"), simulations: resolve("simulations/index.html"), benchmarks: resolve("benchmarks/index.html"), privacy: resolve("privacy/index.html"), models: resolve("models/index.html"), cellgemma: resolve("cellgemma/index.html") } } },
+  build: { target: "es2022", rollupOptions: { output: { manualChunks: (id) => (id.includes("node_modules/three/") ? "three" : undefined) }, input: { main: resolve("index.html"), app: resolve("app/index.html"), simulations: resolve("simulations/index.html"), benchmarks: resolve("benchmarks/index.html"), privacy: resolve("privacy/index.html"), models: resolve("models/index.html"), cellgemma: resolve("cellgemma/index.html") } } },
   server: { proxy },
   preview: { proxy },
   test: { include: ["tests/unit/**/*.test.js"], environment: "node", testTimeout: 30000 },
