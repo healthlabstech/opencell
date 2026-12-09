@@ -4,15 +4,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light" />
-  <title>Simulations · OpenCell</title>
-  <meta name="description" content="Two published, lab-checked examples of what CellGemma can do, shown on a 3D cell you can cut open." />
-  <meta property="og:title" content="Simulations · OpenCell" /><meta property="og:description" content="Two published, lab-checked examples of what CellGemma can do, shown on a 3D cell you can cut open." /><meta property="og:type" content="website" />
+  <title>CellGemma examples in 3D, lab-checked · OpenCell</title>
+  <meta name="description" content="Two published, lab-checked examples of what CellGemma can do, shown on a 3D cell you can cut open, with their sources." />
+  <link rel="canonical" href="https://opencell.healthlabs.tech/simulations/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" /><meta property="og:site_name" content="OpenCell" /><meta property="og:locale" content="en_US" /><meta property="og:url" content="https://opencell.healthlabs.tech/simulations/" />
+  <meta property="og:title" content="CellGemma examples in 3D, lab-checked · OpenCell" />
+  <meta property="og:description" content="Two published, lab-checked examples of what CellGemma can do, shown on a 3D cell you can cut open, with their sources." />
+  <meta property="og:image" content="https://opencell.healthlabs.tech/brand/og/simulations.jpg" /><meta property="og:image:type" content="image/jpeg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Two CellGemma examples checked in the lab. OpenCell." />
+  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="CellGemma examples in 3D, lab-checked · OpenCell" /><meta name="twitter:description" content="Two published, lab-checked examples of what CellGemma can do, shown on a 3D cell you can cut open, with their sources." /><meta name="twitter:image" content="https://opencell.healthlabs.tech/brand/og/simulations.jpg" /><meta name="twitter:image:alt" content="Two CellGemma examples checked in the lab. OpenCell." />
   <link rel="icon" href="/brand/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" /><link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png" />
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" /><link rel="manifest" href="/brand/site.webmanifest" /><meta name="theme-color" content="#F3F3F3" />
-  <meta property="og:image" content="https://opencell.healthlabs.tech/brand/og-image.png" /><meta property="og:site_name" content="OpenCell" /><meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"CellGemma examples in 3D, lab-checked · OpenCell","url":"https://opencell.healthlabs.tech/simulations/","description":"Two published, lab-checked examples of what CellGemma can do, shown on a 3D cell you can cut open, with their sources.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"OpenCell","url":"https://opencell.healthlabs.tech/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenCell","item":"https://opencell.healthlabs.tech/"},{"@type":"ListItem","position":2,"name":"Simulations","item":"https://opencell.healthlabs.tech/simulations/"}]}]}</script>
   <script src="/config.js"></script>
 </head>
 <body data-page="sim">
+  <noscript><p>Two published, lab-checked examples of what CellGemma can do, shown on a 3D cell you can cut open, with their sources. Read the <a href="/cellgemma/">CellGemma guide</a>, or see <a href="/">what OpenCell is</a>. This page needs JavaScript.</p></noscript>
   <div class="app">
     <header class="top">
       <div class="nav-l"><a class="brand" href="/" aria-label="OpenCell, home"><span class="mark" aria-hidden="true"></span><span><b>OpenCell</b></span></a><nav class="nav-links" aria-label="Main">
@@ -25,7 +32,7 @@
         
         <span class="usage" id="usage" data-testid="usage" hidden><i></i><span></span></span>
         <button class="ghost" id="signout" hidden>Sign out</button>
-        <button class="ghost" id="aboutBtn">About</button>
+        <button class="ghost" id="aboutBtn" type="button" aria-label="About OpenCell" title="About OpenCell"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.4" r="1.3"/><path d="M12 10.9v6.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       </div>
     </header>
 
@@ -38,7 +45,7 @@
         <canvas id="field" hidden></canvas>
         <div class="chart" id="chart" hidden></div>
         <div class="pins" id="pins"></div>
-        <div class="titleblock"><h1 id="title"></h1><p id="sub"></p><span class="badge" id="badge"></span></div>
+        <div class="titleblock"><h1 id="title">CellGemma examples</h1><p id="sub"></p><span class="badge" id="badge"></span></div>
         <div class="modes" id="modes" role="group" aria-label="View"></div>
         <div class="legend" id="legend" aria-label="Parts of the cell. Pick one to open it."></div>
         <button class="back" id="back" hidden>← Back to the cell</button>
@@ -53,8 +60,8 @@
     </main>
 
     <aside class="side" id="side"></aside>
-    <footer class="foot" data-testid="footer"><span>© <a href="https://www.healthlabs.tech/" target="_blank" rel="noopener">Health Labs</a> · Open source, Apache-2.0</span>
-    <nav aria-label="Footer"><a href="/simulations/">Simulations</a><a href="/benchmarks/">Reported benchmarks</a><a href="/privacy/">Privacy</a><a href="https://github.com/healthlabstech/opencell" target="_blank" rel="noopener">GitHub</a><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">CellGemma by Google DeepMind</a></nav>
+    <footer class="foot" data-testid="footer"><span class="fl"><span class="mark" aria-hidden="true"></span><span>© <a href="https://www.healthlabs.tech/" target="_blank" rel="noopener">Health Labs</a> · Open source, Apache-2.0</span></span>
+    <nav aria-label="Footer"><a href="/simulations/">Simulations</a><a href="/benchmarks/">Reported benchmarks</a><a href="/privacy/">Privacy</a><a href="/cellgemma/">CellGemma guide</a><a href="https://github.com/healthlabstech/opencell" target="_blank" rel="noopener">GitHub</a><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">CellGemma by Google DeepMind</a></nav>
     <span class="rs">Research use only. Not for diagnosis or patient care.</span></footer>
   </div>
   
@@ -72,6 +79,7 @@
     </ul>
     <h3>Credits</h3>
     <ul>
+      <li><a href="/cellgemma/">CellGemma guide</a>: what the model is and how to run it</li>
       <li><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">CellGemma model card</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">launch post</a> and <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">report</a>, by Google DeepMind.</li>
       <li>Protein locations: <a href="https://www.proteinatlas.org/" target="_blank" rel="noopener">Human Protein Atlas</a> and <a href="https://www.uniprot.org/" target="_blank" rel="noopener">UniProt</a> (CC BY 4.0). Gene positions: <a href="https://www.ensembl.org/" target="_blank" rel="noopener">Ensembl</a>. Gene descriptions: <a href="https://mygene.info/" target="_blank" rel="noopener">MyGene.info</a> and NCBI.</li>
     </ul>

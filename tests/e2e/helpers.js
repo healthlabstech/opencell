@@ -1,5 +1,5 @@
 // Shared bits for the browser tests.
-export const HEALTH = { ok: true, loading: false, error: null, model: "google/cellgemma-e4b", gpu: "NVIDIA GB10", device: "cuda:0", dtype: "bfloat16", calls: 0, errors: 0, notice: "Research use only." };
+export const HEALTH = { ok: true, loading: false, error: null, model: "google/cellgemma-e4b", gpu: "Example GPU", device: "cuda:0", dtype: "bfloat16", calls: 0, errors: 0, notice: "Research use only." };
 // The model repo ships real control cells for two datasets only; the others list with cells: 0 and are not offered.
 export const DATASETS = { datasets: [
   { name: "tahoe", kind: "drug", genes: 19720, cells: 100, available: true }, { name: "k562", kind: "gene", genes: 18238, cells: 100, available: true },

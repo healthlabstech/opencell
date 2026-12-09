@@ -1,21 +1,21 @@
+// Titles, descriptions and link-preview cards live in seo.mjs.
 // Writes the four app-style pages (app, simulations, benchmarks, privacy) so they share one header, footer and dialog.
 // Run it with `node scripts/build-pages.mjs` after you change this file. The landing page is index.html, written by hand.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { footerHtml } from "../src/site.js";
+import { PAGES, metaTags, breadcrumb } from "./seo.mjs";
 
 const ICON = `<link rel="icon" href="/brand/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" /><link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png" />
-  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" /><link rel="manifest" href="/brand/site.webmanifest" /><meta name="theme-color" content="#F3F3F3" />
-  <meta property="og:image" content="https://opencell.healthlabs.tech/brand/og-image.png" /><meta property="og:site_name" content="OpenCell" /><meta name="twitter:card" content="summary_large_image" />`;
-const head = (title, desc) => `<!doctype html>
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" /><link rel="manifest" href="/brand/site.webmanifest" /><meta name="theme-color" content="#F3F3F3" />`;
+const head = (key, crumb) => `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light" />
-  <title>${title}</title>
-  <meta name="description" content="${desc}" />
-  <meta property="og:title" content="${title}" /><meta property="og:description" content="${desc}" /><meta property="og:type" content="website" />
+  ${metaTags(key)}
   ${ICON}
+  ${breadcrumb(key, crumb)}
   <script src="/config.js"></script>
 </head>`;
 
@@ -41,15 +41,17 @@ const ABOUT = `<dialog id="about">
     </ul>
     <h3>Credits</h3>
     <ul>
+      <li><a href="/cellgemma/">CellGemma guide</a>: what the model is and how to run it</li>
       <li><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">CellGemma model card</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">launch post</a> and <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">report</a>, by Google DeepMind.</li>
       <li>Protein locations: <a href="https://www.proteinatlas.org/" target="_blank" rel="noopener">Human Protein Atlas</a> and <a href="https://www.uniprot.org/" target="_blank" rel="noopener">UniProt</a> (CC BY 4.0). Gene positions: <a href="https://www.ensembl.org/" target="_blank" rel="noopener">Ensembl</a>. Gene descriptions: <a href="https://mygene.info/" target="_blank" rel="noopener">MyGene.info</a> and NCBI.</li>
     </ul>
     <p class="fine"><b>OpenCell is independent.</b> It is not affiliated with, sponsored by or endorsed by Google or Google DeepMind.</p>
   </dialog>`;
 
-function explorer({ page, title, desc, status, side = "", cls = "" }) {
-  return `${head(title, desc)}
+function explorer({ page, key, crumb, h1, status, side = "", cls = "" }) {
+  return `${head(key, crumb)}
 <body data-page="${page}">
+  <noscript><p>${PAGES[key].description} Read the <a href="/cellgemma/">CellGemma guide</a>, or see <a href="/">what OpenCell is</a>. This page needs JavaScript.</p></noscript>
   <div class="app${cls}"${cls ? ' data-mode="result"' : ""}>
     <header class="top">
       <div class="nav-l">${brand}${nav(page)}</div>
@@ -57,7 +59,7 @@ function explorer({ page, title, desc, status, side = "", cls = "" }) {
         ${status ? `<span class="note-pill" id="status" data-tone="wait" title="Checking the model server"><i></i><span>Checking the model…</span></span>` : ""}
         <span class="usage" id="usage" data-testid="usage" hidden><i></i><span></span></span>
         <button class="ghost" id="signout" hidden>Sign out</button>
-        <button class="ghost" id="aboutBtn">About</button>
+        <button class="ghost" id="aboutBtn" type="button" aria-label="About OpenCell" title="About OpenCell"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.4" r="1.3"/><path d="M12 10.9v6.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       </div>
     </header>
 
@@ -70,7 +72,7 @@ function explorer({ page, title, desc, status, side = "", cls = "" }) {
         <canvas id="field" hidden></canvas>
         <div class="chart" id="chart" hidden></div>
         <div class="pins" id="pins"></div>
-        <div class="titleblock"><h1 id="title"></h1><p id="sub"></p><span class="badge" id="badge"></span></div>
+        <div class="titleblock">${h1 ? `<h1 id="title">${h1}</h1>` : `<p id="title"></p>`}<p id="sub"></p><span class="badge" id="badge"></span></div>
         <div class="modes" id="modes" role="group" aria-label="View"></div>
         <div class="legend" id="legend" aria-label="Parts of the cell. Pick one to open it."></div>
         <button class="back" id="back" hidden>← Back to the cell</button>
@@ -100,11 +102,11 @@ const LANDING_FOOT = `<footer class="foot" data-testid="footer"><div class="wrap
       <p>An open-source initiative by <a href="https://www.healthlabs.tech/" target="_blank" rel="noopener">Health Labs</a> to make medical research easier to see, test and share. CellGemma is a model by Google DeepMind. OpenCell is independent and not affiliated with Google.</p></div>
     <div><h3>Product</h3><ul><li><a href="/app/">Try it now</a></li><li><a href="/simulations/">Simulations</a></li><li><a href="/benchmarks/">Reported benchmarks</a></li><li><a href="/models/">Models</a></li></ul></div>
     <div><h3>Project</h3><ul><li><a data-repo href="https://github.com/healthlabstech/opencell" target="_blank" rel="noopener">GitHub</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/#credits">Credits</a></li><li><a href="mailto:security@healthlabs.tech">Security</a></li></ul></div>
-    <div><h3>CellGemma</h3><ul><li><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">Model card</a></li><li><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">Launch post</a></li><li><a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">Report</a></li></ul></div>
+    <div><h3>CellGemma</h3><ul><li><a href="/cellgemma/">CellGemma guide</a></li><li><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">Model card</a></li><li><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">Launch post</a></li><li><a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">Report</a></li></ul></div>
     <div class="legal"><span>© Health Labs · Open source, Apache-2.0</span><span>Research use only. Not for diagnosis or patient care.</span></div>
   </div></footer>`;
 
-const privacy = `${head("Privacy · OpenCell", "What OpenCell keeps, what it does not, and how your free runs are counted.")}
+const privacy = `${head("privacy", "Privacy")}
 <body data-page="privacy">
   <a class="skip" href="#main">Skip to content</a>
   <header class="tb" id="tb"><a class="brand" href="/" aria-label="OpenCell, home"><img src="/brand/opencell-mark.webp" width="38" height="38" alt="" /><span>OpenCell</span></a>
@@ -156,7 +158,7 @@ const privacy = `${head("Privacy · OpenCell", "What OpenCell keeps, what it doe
 `;
 
 
-const MODELS_SIDE = `<div class="pane pane-l"><div class="card modelist"><h2>Models</h2><p class="body">OpenCell is an initiative to make medical research better. CellGemma is the first of many models. Any model with an API can plug in.</p>
+const MODELS_SIDE = `<div class="pane pane-l"><div class="card modelist"><h1>Models</h1><p class="body">OpenCell is an initiative to make medical research better. CellGemma is the first of many models. Any model with an API can plug in.</p>
       <a class="mrow on" href="/models/" aria-current="page"><span class="mi">C</span><span><b>CellGemma</b><small>Cells · by Google DeepMind</small></span></a>
       <a class="mrow" href="/app/" data-connect><span class="mi">+</span><span><b>Your model</b><small>Paste a URL and a key</small></span></a>
       <span class="mrow soon"><span class="mi">+</span><span><b>Another project</b><small>Proteins, tissues and more</small></span></span></div></div>
@@ -171,8 +173,8 @@ const MODELS_SIDE = `<div class="pane pane-l"><div class="card modelist"><h2>Mod
       <div class="conn-card" id="modelConn"><b>Not connected <i class="dot off"></i></b><p>Connect a CellGemma server to run predictions.</p><a class="link" href="/app/">Connect</a></div></div></div>`;
 
 const out = (dir, html) => { mkdirSync(dir, { recursive: true }); writeFileSync(`${dir}/index.html`, html); console.log("wrote", dir + "/index.html"); };
-out("app", explorer({ page: "app", title: "OpenCell · Try it", desc: "Pick a cell and a treatment, run CellGemma and see which genes move, on a 3D cell.", status: true }));
-out("simulations", explorer({ page: "sim", title: "Simulations · OpenCell", desc: "Two published, lab-checked examples of what CellGemma can do, shown on a 3D cell you can cut open.", status: false }));
-out("benchmarks", explorer({ page: "bench", title: "Reported benchmarks · OpenCell", desc: "Where CellGemma is strong and where it is weak, from Google's published report.", status: false }));
-out("models", explorer({ page: "models", title: "Models · OpenCell", desc: "What CellGemma takes in and what it gives back, and how to connect your own server.", status: false, side: MODELS_SIDE, cls: " live-3" }));
+out("app", explorer({ page: "app", key: "app", crumb: "Predict", h1: "Run CellGemma on a real cell", status: true }));
+out("simulations", explorer({ page: "sim", key: "simulations", crumb: "Simulations", h1: "CellGemma examples", status: false }));
+out("benchmarks", explorer({ page: "bench", key: "benchmarks", crumb: "Reported benchmarks", h1: "CellGemma benchmarks", status: false }));
+out("models", explorer({ page: "models", key: "models", crumb: "Models", status: false, side: MODELS_SIDE, cls: " live-3" }));
 out("privacy", privacy);

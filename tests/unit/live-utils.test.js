@@ -56,7 +56,7 @@ describe("buildRequest", () => {
     expect("seed" in buildRequest({ ...drugForm(), seed: "" })).toBe(false);
     expect("seed" in buildRequest({ ...drugForm(), seed: "x" })).toBe(false);
   });
-  it("defaults to 512 new tokens, about half a minute on a GPU machine", () => expect(buildRequest(drugForm()).max_new_tokens).toBe(512));
+  it("asks for up to 1024 new tokens, so the whole answer fits", () => expect(buildRequest(drugForm()).max_new_tokens).toBe(1024));
   it("lets a caller ask for more", () => expect(buildRequest({ ...drugForm(), maxTokens: 2048 }).max_new_tokens).toBe(2048));
 });
 
@@ -118,8 +118,8 @@ describe("results", () => {
 describe("statusText", () => {
   it("offline", () => expect(statusText(null)).toMatchObject({ tone: "off" }));
   it("online shows the call count and does not name the hardware", () => {
-    const s = statusText({ ok: true, gpu: "NVIDIA GB10", model: "m", calls: 1 });
-    expect(s.tone).toBe("on"); expect(s.text).toBe("Live model"); expect(s.text + s.title).not.toContain("GB10"); expect(s.title).toContain("1 prediction served");
+    const s = statusText({ ok: true, gpu: "Example GPU", model: "m", calls: 1 });
+    expect(s.tone).toBe("on"); expect(s.text).toBe("Live model"); expect(s.text + s.title).not.toContain("Example GPU"); expect(s.title).toContain("1 prediction served");
   });
   it("pluralises calls", () => expect(statusText({ ok: true, gpu: "g", model: "m", calls: 3 }).title).toContain("3 predictions"));
   it("loading", () => expect(statusText({ ok: false, loading: true }).tone).toBe("wait"));

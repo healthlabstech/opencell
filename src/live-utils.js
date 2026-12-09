@@ -52,7 +52,7 @@ export function buildRequest(form) {
   } else {
     pert.text = (form.text || "").trim();
   }
-  const body = { dataset: form.dataset, perturbation: pert, cell_idx: Math.max(0, (Number(form.cell) || 1) - 1), top_n: 12, max_new_tokens: form.maxTokens || 512 };
+  const body = { dataset: form.dataset, perturbation: pert, cell_idx: Math.max(0, (Number(form.cell) || 1) - 1), top_n: 12, max_new_tokens: form.maxTokens || 1024 };
   if (form.seed !== "" && form.seed != null && Number.isFinite(Number(form.seed))) body.seed = Number(form.seed);
   return body;
 }

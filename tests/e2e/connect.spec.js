@@ -142,7 +142,7 @@ test.describe("Connect your CellGemma", () => {
     const key = await page.locator("#cf input[name=key]").inputValue();
     expect(key).toMatch(/^[0-9a-f]{32}$/);
     await expect(page.locator("[data-testid=setup]")).toContainText(`CELLGEMMA_API_KEY=${key}`);
-    await expect(page.locator("[data-testid=setup]")).toContainText("CELLGEMMA_CORS=http://localhost:4331");
+    await expect(page.locator("[data-testid=setup]")).toContainText(`CELLGEMMA_CORS=${new URL(page.url()).origin}`);
   });
 
   test("Forget removes the saved server", async ({ page }) => {

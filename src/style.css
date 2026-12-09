@@ -568,7 +568,7 @@ a.mrow:hover:not(.on) { background: var(--soft); } .mrow.soon { opacity: .6; }
 /* ---------- Design v3, exact (Figma 1440×900: toolbar 24/16, panels 24/92, 24 from the bottom) ---------- */
 @media (min-width: 901px) {
   .app.live-3 { --lw: 314px; --rw: 384px; height: 100dvh; background: #F3F3F3;
-    grid-template-rows: 92px minmax(0, 1fr) 24px; }
+    grid-template-rows: 92px minmax(0, 1fr) 68px; }
   .app.live-3[data-mode="form"] { --lw: 424px; }
   .app.live-3[data-mode="result"], .app.live-3[data-mode="gene"] { --lw: 314px; }
   .app.live-3.no-right { grid-template-columns: var(--lw) minmax(0, 1fr) 24px; grid-template-areas: "top top top" "left stage right" "foot foot foot"; }
@@ -596,8 +596,6 @@ a.mrow:hover:not(.on) { background: var(--soft); } .mrow.soon { opacity: .6; }
 .live-3 .top-r { gap: 0; }
 .live-3 .note-pill[data-tone], .live-3 .usage { background: none; border: 0; padding: 0; margin-right: 123px; font-size: 13px; font-weight: 500; color: #6E6E73; border-radius: 0; }
 .live-3 .note-pill[data-tone="on"] { color: #6E6E73; }
-.live-3 #aboutBtn { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 0; background: #E8F0FE; color: #1A73E8; font-size: 0; display: grid; place-items: center; }
-.live-3 #aboutBtn::before { content: "i"; font-size: 13px; font-weight: 600; }
 .live-3 #signout { margin-right: 10px; }
 
 /* left card: this run */
@@ -678,7 +676,10 @@ a.mrow:hover:not(.on) { background: var(--soft); } .mrow.soon { opacity: .6; }
 .live-3 .formcard > .step, .live-3 .formcard > .connbar { display: none; }
 .live-3 .formcard > h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 21px; letter-spacing: -.005em; }
 .live-3 .formcard > .body { margin: 5px 0 0; font-size: 12px; line-height: 15px; color: #6E6E73; }
-.live-3 .formcard > .receipt:not(.run-card) { display: none; }
+.live-3 .formcard > .receipt:not(.run-card):not(.err) { display: none; }
+.live-3 .formcard > .receipt.err { margin: 14px 0 0; background: #FFF4F2; border: 1px solid #F3D3CD; }
+/* your own server: keep the way to change or forget it (the hosted line is in the top bar instead) */
+.live-3 .formcard > .connbar.own { display: block; margin: 8px 0 0; }
 .live-3 .lf { display: grid; grid-template-columns: 1fr 1fr; align-content: start; margin: 0; gap: 0 16px; width: min(356px, 100%); }
 .live-3 .lf > * { grid-column: 1 / -1; }
 .live-3 .lf > .half { grid-column: 1; } .live-3 .lf > .half + .cellrow { grid-column: 2; }
@@ -716,7 +717,7 @@ a.mrow:hover:not(.on) { background: var(--soft); } .mrow.soon { opacity: .6; }
 @media (max-width: 700px) { .cs-call { padding: 0 12px 0 8px; } }
 
 /* ---------- Figma v3-5: Models ---------- */
-.modelist.card h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 21px; }
+.modelist.card h1 { margin: 0; font-size: 17px; font-weight: 600; line-height: 21px; }
 .modelist .body { margin: 7px 0 22px; font-size: 12px; line-height: 15px; color: #6E6E73; }
 .modelist .mrow { align-items: flex-start; height: 64px; margin: 0 -8px 12px; padding: 14px 12px 0; border-radius: 10px; gap: 12px; }
 .modelist .mrow.on { background: #E8F0FE; }
@@ -812,7 +813,7 @@ a.mrow:hover:not(.on) { background: var(--soft); } .mrow.soon { opacity: .6; }
 
 /* ---------- Figma v3-4: before and after, side by side ---------- */
 @media (min-width: 901px) {
-  .app.live-3[data-mode="compare"] { grid-template-columns: 24px minmax(0, 1fr) 24px; grid-template-rows: 92px 520px minmax(0, 1fr) 24px; grid-template-areas: "top top top" ". stage ." ". left ." "foot foot foot"; }
+  .app.live-3[data-mode="compare"] { grid-template-columns: 24px minmax(0, 1fr) 24px; grid-template-rows: 92px 520px minmax(0, 1fr) 68px; grid-template-areas: "top top top" ". stage ." ". left ." "foot foot foot"; }
   .live-3[data-mode="compare"] .pane-l { margin: 0; overflow: visible; }
 }
 .live-3[data-mode="compare"] .pane-r, .live-3[data-mode="compare"] .titleblock, .live-3[data-mode="compare"] .modes { display: none; }
@@ -914,11 +915,79 @@ a.mrow:hover:not(.on) { background: var(--soft); } .mrow.soon { opacity: .6; }
 .live-3 .takes .credit-line { margin: 18px 0 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
 .live-3 .takes .io, .live-3 .takes .back-h ~ .io { height: auto; min-height: 60px; padding-bottom: 12px; }
 /* Simulations and Benchmarks: the same toolbar position and nav type as the app */
-.app:not(.live-3) { grid-template-rows: 72px minmax(0, 1fr) 38px; }
+.app:not(.live-3) { grid-template-rows: 72px minmax(0, 1fr) 68px; }
 .app:not(.live-3) .top { margin: 16px 24px 0; }
 .app:not(.live-3) .nav-links a { height: 34px; padding: 0 16px; font-size: 14px; }
 .app:not(.live-3) .nav-l { display: flex; align-items: center; } .app:not(.live-3) .nav-links { display: flex; align-items: center; margin-left: 24px; }
 .app:not(.live-3) .nav-links a { display: inline-flex; align-items: center; }
 .top-r .ghost, .top-r button { white-space: nowrap; }
 /* Compare: on a short window the two cells give up height so the numbers below stay in view */
-@media (min-width: 901px) { .app.live-3[data-mode="compare"] { grid-template-rows: 92px min(520px, max(280px, calc(100dvh - 300px))) minmax(0, 1fr) 24px; } }
+@media (min-width: 901px) { .app.live-3[data-mode="compare"] { grid-template-rows: 92px min(520px, max(280px, calc(100dvh - 344px))) minmax(0, 1fr) 68px; } }
+
+/* ---------- The nav: no "Live model" label while things are fine (it only speaks up when the server is waking or away) ---------- */
+.live-3 .note-pill[data-tone="on"] { display: none; }
+
+/* ---------- The info button: a drawn "i" centred in a round tint, so it can never sit off-centre ---------- */
+#aboutBtn { width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid #fff; background: #E8F0FE; color: #1A73E8; font-size: 0; display: inline-grid; place-items: center; cursor: pointer; transition: background .2s; }
+#aboutBtn::before { content: none; }
+#aboutBtn:hover { background: #D6E4FC; }
+#aboutBtn svg { width: 20px; height: 20px; display: block; fill: currentColor; }
+
+/* ---------- This run: the honesty line as a framed sentence ---------- */
+.live-3 .runsum .honest { margin: 22px 0 0; padding: 12px 14px; border: 1px solid #C9DAF8; border-radius: 12px; background: #F3F7FE; color: #1557B0; font-size: 13px; font-weight: 500; line-height: 1.45; }
+
+/* ---------- Footer: a quiet glass bar, the toolbar's twin at the bottom ---------- */
+.app .foot, .live-3 .foot { grid-column: 1 / -1; align-self: end; height: 44px; min-height: 0; margin: 0 24px 12px; padding: 0 8px 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  border: 1.2px solid #fff; border-radius: 14px; background: rgba(255, 255, 255, .62); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9); font-size: 12.5px; color: #6E6E73; }
+.app .foot .fl { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.app .foot .fl .mark { width: 22px; height: 22px; }
+.app .foot .fl a { color: #1D1D1F; font-weight: 600; text-decoration: none; } .app .foot .fl a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.app .foot nav { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; }
+.app .foot nav a { height: 30px; padding: 0 11px; display: inline-flex; align-items: center; border-radius: 8px; color: #6E6E73; font-size: 12.5px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
+.app .foot nav a:hover { background: rgba(255, 255, 255, .9); color: #1D1D1F; text-decoration: none; }
+.app .foot .rs { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 8px; background: rgba(29, 29, 31, .05); color: #3A3A3F; font-weight: 500; white-space: nowrap; }
+.app .foot .rs::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1A73E8; flex: none; }
+@media (max-width: 1240px) { .app .foot .fl > span:last-child { display: none; } }
+@media (max-width: 1100px) { .app .foot .rs { display: none; } }
+@media (max-width: 900px) { .app .foot, .live-3 .foot { height: auto; margin: 12px; padding: 8px 10px; flex-wrap: wrap; justify-content: center; }
+  .app .foot nav { flex-wrap: wrap; justify-content: center; } .app .foot .fl > span:last-child { display: inline; } .app .foot .rs { display: inline-flex; } }
+
+/* ---------- The navbar, laid out once: brand, links, then a right group, all on one 8px rhythm (no hand-placed offsets) ---------- */
+.app .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.app .top .nav-l { display: flex; align-items: center; gap: 28px; min-width: 0; }
+.app .top .brand { width: auto; gap: 10px; }
+.app .top .nav-links { display: flex; align-items: center; gap: 2px; margin: 0; }
+.app .top .nav-links a:nth-child(n) { margin: 0; min-width: 0; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; font-size: 14px; font-weight: 500; line-height: 1; }
+.app .top .top-r { display: flex; align-items: center; gap: 10px; margin: 0; }
+.app .top .top-r > * { margin: 0; }
+.app .top .note-pill[data-tone], .app .top .usage { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; margin: 0; border-radius: 999px; background: rgba(29, 29, 31, .05); border: 0; color: #3A3A3F; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; }
+.app .top .usage[hidden], .app .top .signout[hidden], .app .top #signout[hidden] { display: none; }
+.app .top .usage i, .app .top .note-pill i { width: 7px; height: 7px; border-radius: 50%; background: #1F8A7A; box-shadow: none; flex: none; }
+.app .top #signout { height: 34px; margin: 0; display: inline-flex; align-items: center; }
+.app .top .top-r .ghost { height: 34px; }
+.app .top #aboutBtn { height: 32px; }
+
+/* ---------- Form: a picker looks like a picker; a chosen quick start looks chosen ---------- */
+.live-3 .lf select { appearance: none; -webkit-appearance: none; cursor: pointer; padding: 0 40px 0 12px; background-color: #F7F7F8; border: 1px solid #DADCE0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16' viewBox='0 0 12 16' fill='none' stroke='%231D1D1F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6 6 2.5 9.5 6M2.5 10 6 13.5 9.5 10'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 16px; transition: border-color .2s, background-color .2s; }
+.live-3 .lf select:hover { background-color: #F0F1F3; border-color: #B9BDC4; }
+.live-3 .lf select:focus-visible { background-color: #fff; outline: 2px solid #1A73E8; outline-offset: 0; border-color: transparent; }
+.live-3 .lf .presets button:nth-child(n) { width: auto; display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; transition: background .2s, border-color .2s, color .2s; }
+.live-3 .lf .presets button:hover { background: #E8EAED; }
+.live-3 .lf .presets button.on { background: #E8F0FE; border-color: #1A73E8; color: #1557B0; }
+.live-3 .lf .presets button.on b { font-weight: 600; }
+.live-3 .lf .presets button.on::before { content: ""; width: 12px; height: 12px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231A73E8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.4 5 8.9 9.5 3.4'/%3E%3C/svg%3E") center / contain no-repeat; }
+.app .top .note-pill[data-tone="on"] { display: none; }
+@media (max-width: 900px) { .app .top .note-pill, .app .top .usage { display: none; } }
+
+/* ---------- Phones: the four links get their own row, so none runs off the screen ---------- */
+@media (max-width: 600px) {
+  .app .top { flex-wrap: wrap; height: auto; padding-top: 6px; padding-bottom: 6px; row-gap: 4px; }
+  .app .top .nav-l { display: contents; }
+  .app .top .brand { order: 1; }
+  .app .top .top-r { order: 2; }
+  .app .top .nav-links { order: 3; flex: 1 0 100%; width: 100%; min-width: 0; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+  .app .top .nav-links a:nth-child(n) { flex: none; padding: 0 8px; font-size: 13px; white-space: nowrap; }
+}

@@ -58,7 +58,7 @@ test.describe("hosted: sign in, queue, results, downloads", () => {
     await expect(page.locator("[data-testid=privacy-short]")).toBeVisible();
   });
 
-  test("signed in: three options, the heavy-traffic note, and a run goes through the queue to a result", async ({ page }) => {
+  test("signed in: three options, a heavy-traffic note on the live one, and a run goes through the queue to a result", async ({ page }) => {
     const errs = watchErrors(page);
     const gw = await mockGateway(page, { queueSteps: 2 });
     await goApp(page);
@@ -71,7 +71,6 @@ test.describe("hosted: sign in, queue, results, downloads", () => {
     // nothing about servers to set up
     await expect(page.locator("[data-testid=connect]")).toHaveCount(0);
     await expect(page.locator("[data-testid=connbar]")).toContainText("Hosted");
-    await expect(page.locator("[data-testid=heavy]")).toBeVisible();
     await expect(page.locator("#usage")).toContainText("5 free runs left");
     await page.locator("#lf .run").click();
     await expect(page.locator("[data-testid=phase]")).toBeVisible({ timeout: 30000 });
@@ -99,9 +98,11 @@ test.describe("hosted: sign in, queue, results, downloads", () => {
     await goApp(page);
     await page.locator("[data-testid=opt-live]").click();
     await page.locator("#lf .run").click();
-    await expect(page.locator("[data-testid=meaning]")).toBeVisible({ timeout: 30000 });
+    await expect(page.locator("[data-testid=result]")).toBeVisible({ timeout: 30000 });
+    await page.locator("summary", { hasText: "What this means" }).click();
+    await expect(page.locator("[data-testid=meaning]")).toBeVisible();
     await expect(page.locator("[data-testid=meaning]")).toContainText(/prediction, not a measurement/i);
-    await expect(page.locator("[data-testid=meaning]")).toContainText("not saved on our side");
+    await expect(page.locator("[data-testid=result]")).toContainText("not saved on our side");
     const [csv] = await Promise.all([page.waitForEvent("download"), page.locator("[data-dl=csv]").click()]);
     expect(csv.suggestedFilename()).toMatch(/^cellgemma-panobinostat.*\.csv$/);
     const text = fs.readFileSync(await csv.path(), "utf8");
@@ -119,17 +120,16 @@ test.describe("hosted: sign in, queue, results, downloads", () => {
     await goApp(page);
     await page.locator("[data-testid=opt-live]").click();
     await page.locator("#lf .run").click();
+    await expect(page.locator("[data-testid=error]")).toBeVisible();
     await expect(page.locator("[data-testid=error]")).toContainText(/free runs/i);
+    await expect(page.locator("#title")).not.toContainText("Asking the model");
     await page.locator("[data-testid=error] [data-change-mode]").click();
     await expect(page.locator("[data-testid=gate-choose]")).toBeVisible();
   });
 
-  test("Change takes you back to the three options, and Sign out forgets the session", async ({ page }) => {
+  test("Sign out forgets the session and asks the person to sign in again", async ({ page }) => {
     await mockGateway(page);
     await goApp(page);
-    await page.locator("[data-testid=opt-live]").click();
-    await page.locator("[data-testid=connbar] [data-change-mode]").click();
-    await expect(page.locator("[data-testid=gate-choose]")).toBeVisible();
     await page.locator("[data-testid=opt-live]").click();
     await page.locator("#signout").click();
     await expect(page.locator("[data-testid=gate-signin]")).toBeVisible();

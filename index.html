@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#F3F3F3" />
-  <title>OpenCell · Ask a cell a question</title>
-  <meta name="description" content="OpenCell is an open-source initiative to make medical research something anyone can see. Choose a treatment and watch a model predict how a real cell responds. CellGemma, from Google DeepMind, is the first model. More will follow." />
+  <title>OpenCell: try CellGemma in 3D, free and open source</title>
+  <meta name="description" content="Try CellGemma, Google DeepMind's cell model, in your browser: choose a drug or gene knockdown and see predicted gene changes on a 3D cell. Open source." />
   <link rel="canonical" href="https://opencell.healthlabs.tech/" />
-  <meta property="og:title" content="OpenCell · Ask a cell a question" />
-  <meta property="og:description" content="Choose a treatment and watch a model predict how a real cell responds. An open-source initiative to make medical research something anyone can see. Free to try." />
-  <meta property="og:type" content="website" /><meta property="og:url" content="https://opencell.healthlabs.tech/" /><meta property="og:site_name" content="OpenCell" />
-  <meta property="og:image" content="https://opencell.healthlabs.tech/brand/og-image.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://opencell.healthlabs.tech/brand/og-image.png" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" /><meta property="og:site_name" content="OpenCell" /><meta property="og:locale" content="en_US" /><meta property="og:url" content="https://opencell.healthlabs.tech/" />
+  <meta property="og:title" content="OpenCell: try CellGemma in 3D, free and open source" />
+  <meta property="og:description" content="Try CellGemma, Google DeepMind's cell model, in your browser: choose a drug or gene knockdown and see predicted gene changes on a 3D cell. Open source." />
+  <meta property="og:image" content="https://opencell.healthlabs.tech/brand/og/home.jpg" /><meta property="og:image:type" content="image/jpeg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Ask a cell a question. Watch it answer.. OpenCell." />
+  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="OpenCell: try CellGemma in 3D, free and open source" /><meta name="twitter:description" content="Try CellGemma, Google DeepMind's cell model, in your browser: choose a drug or gene knockdown and see predicted gene changes on a 3D cell. Open source." /><meta name="twitter:image" content="https://opencell.healthlabs.tech/brand/og/home.jpg" /><meta name="twitter:image:alt" content="Ask a cell a question. Watch it answer.. OpenCell." />
   <link rel="icon" href="/brand/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" /><link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png" />
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" /><link rel="manifest" href="/brand/site.webmanifest" />
   <link rel="preload" as="image" href="/media/hero-cell-560.webp" imagesrcset="/media/hero-cell-560.webp 560w, /media/hero-cell-1120.webp 1120w" imagesizes="(max-width: 900px) 92vw, 560px" fetchpriority="high" />
@@ -22,13 +23,16 @@
     {"@type":"FAQPage","mainEntity":[
       {"@type":"Question","name":"Is OpenCell free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The code is open source under Apache-2.0. The hosted version gives each person 5 free runs; you can also bring your own server or run everything yourself."}},
       {"@type":"Question","name":"Is OpenCell medical advice?","acceptedAnswer":{"@type":"Answer","text":"No. Everything shown is a model prediction for research. It is not a lab result and not for diagnosis or patient care."}},
-      {"@type":"Question","name":"Is OpenCell made by Google?","acceptedAnswer":{"@type":"Answer","text":"No. OpenCell is an independent open-source project by Health Labs. CellGemma is a model by Google DeepMind."}}]}]}</script>
+      {"@type":"Question","name":"Is OpenCell made by Google?","acceptedAnswer":{"@type":"Answer","text":"No. OpenCell is an independent open-source project by Health Labs. CellGemma is a model by Google DeepMind."}}]},
+    {"@type":"Organization","@id":"https://opencell.healthlabs.tech/#org","name":"Health Labs","url":"https://www.healthlabs.tech/","logo":"https://opencell.healthlabs.tech/brand/icon-512.png","sameAs":["https://github.com/healthlabstech"]},
+    {"@type":"WebSite","name":"OpenCell","url":"https://opencell.healthlabs.tech/","inLanguage":"en","publisher":{"@id":"https://opencell.healthlabs.tech/#org"}},
+    {"@type":"VideoObject","name":"OpenCell: ask a cell a question","description":"Why we are building OpenCell: see what CellGemma predicts a treatment does to a cell, on a 3D model.","thumbnailUrl":"https://opencell.healthlabs.tech/media/launch-poster.webp","contentUrl":"https://opencell.healthlabs.tech/media/launch.mp4","uploadDate":"2026-12-09","duration":"PT45S"}]}</script>
 </head>
 <body data-page="landing">
   <a class="skip" href="#main">Skip to content</a>
   <header class="tb" id="tb">
     <a class="brand" href="/" aria-label="OpenCell, home"><img src="/brand/opencell-mark.webp" width="38" height="38" alt="" /><span>OpenCell</span></a>
-    <nav aria-label="Main"><a href="#why">Why</a><a href="#how">How it works</a><a href="#models">Models</a><a href="#benchmarks">Trust</a><a href="#credits">Credits</a></nav>
+    <nav aria-label="Main"><a href="#why">Why</a><a href="#how">How it works</a><a href="#see">See a change</a><a href="#models">Models</a><a href="#benchmarks">Trust</a><a href="#credits">Credits</a></nav>
     <div class="r"><a class="btn" data-repo href="https://github.com/healthlabstech/opencell" target="_blank" rel="noopener">GitHub</a><a class="btn primary" href="/app/">Try it now</a></div>
   </header>
 
@@ -55,10 +59,10 @@
     <section class="watch" id="watch" aria-label="Launch video">
       <div class="wrap">
         <div class="player" data-player>
-          <img src="/media/launch-poster.webp" width="1920" height="1080" alt="Frame from the OpenCell launch video: a cell with genes lit in the nucleus." loading="lazy" decoding="async" />
-          <button class="play" type="button" aria-label="Play the OpenCell launch video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Watch the film · 0:39</span></button>
+          <img src="/media/launch-poster.webp" data-poster-wide="/media/launch-poster.webp" data-poster-tall="/media/launch-reel-poster.jpg" width="1920" height="1080" alt="Frame from the OpenCell launch video: a cell with genes lit in the nucleus." loading="lazy" decoding="async" />
+          <button class="play" type="button" aria-label="Play the OpenCell launch video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span data-label>Watch the film · 0:45</span></button>
         </div>
-        <p class="cap">Why we are building OpenCell, in 40 seconds.</p>
+        <p class="cap" data-cap>Why we are building OpenCell, in 45 seconds.</p>
       </div>
     </section>
 
@@ -91,12 +95,40 @@
       </div>
     </section>
 
+    <section class="sec" id="see" aria-labelledby="see-h">
+      <div class="wrap">
+        <div class="head c"><p class="kick">See one change</p><h2 id="see-h">Drag across a cell to see what the model predicts</h2>
+          <p class="lead">One real A549 cell, before and after a 0.5 µM dose of panobinostat. Drag across it. The more of the predicted cell you reveal, the more the genes the model expects to move light up in the list.</p></div>
+        <div class="ba-grid" data-reveal>
+          <div class="ba glass" data-ba>
+            <img class="ba-b" src="/media/ba-before.webp" width="1400" height="1120" loading="lazy" decoding="async" alt="A cut-open cell before treatment: the nucleus holds only its chromosomes." />
+            <img class="ba-a" src="/media/ba-after.webp" width="1400" height="1120" loading="lazy" decoding="async" alt="The same cell after panobinostat: coral and teal dots mark genes the model predicts will turn up or down." />
+            <span class="ba-tag l">Before · a real control cell</span><span class="ba-tag r">After · predicted</span>
+            <button class="ba-h" type="button" role="slider" aria-label="Move between the predicted cell and the control cell" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 3.5 12 9 18M15 6l5.5 6L15 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="ba-list glass" data-balist>
+            <p class="ba-t">Genes the model moves</p>
+            <ul>
+              <li class="up"><span>MYH9</span><i style="--w:100%"></i><b data-v="0.36">+0.36</b></li>
+              <li class="up"><span>HSP90AA1</span><i style="--w:92%"></i><b data-v="0.33">+0.33</b></li>
+              <li class="up"><span>HSP90B1</span><i style="--w:78%"></i><b data-v="0.28">+0.28</b></li>
+              <li class="down"><span>FNDC3B</span><i style="--w:100%"></i><b data-v="-0.40">−0.40</b></li>
+              <li class="down"><span>SERPINE1</span><i style="--w:97%"></i><b data-v="-0.39">−0.39</b></li>
+              <li class="down"><span>NDRG1</span><i style="--w:88%"></i><b data-v="-0.35">−0.35</b></li>
+            </ul>
+            <p class="ba-n">Predicted change in each gene's RNA level, on a natural-log scale. 253 genes turn up and 255 turn down out of 19,720. A prediction, not a lab result.</p>
+            <a class="btn primary" href="/app/">Try it on your own cell</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" id="models">
       <div class="wrap">
         <div class="head"><p class="kick">Models</p><h2>CellGemma today. More models to follow.</h2>
           <p class="lead">OpenCell is built for more than one model. Each brings its own questions, and OpenCell gives them all the same clear view.</p></div>
         <div class="models">
-          <div class="card live" data-reveal><span class="tag">Live now</span><h3>CellGemma</h3><p>An open model from Google DeepMind. It predicts how a cell's genes respond to a drug, a gene knockdown, a cytokine or a clinical treatment.</p>
+          <div class="card live" data-reveal><span class="tag">Live now</span><h3>CellGemma</h3><p>An open model from Google DeepMind. It predicts how a cell's genes respond to a drug, a gene knockdown, a cytokine or a clinical treatment. <a href="/cellgemma/">Read the CellGemma guide</a>.</p>
             <div class="links"><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">Model card</a><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">Launch post</a><a href="/models/">Inputs and outputs</a></div></div>
           <div class="card" data-reveal><span class="tag soon">Bring your own</span><h3>Your model</h3><p>Connect any model that has an API. Your runs go only to your server.</p></div>
           <div class="card" data-reveal><span class="tag soon">Planned</span><h3>More models</h3><p>Proteins, tissues and beyond. We will say which, and credit who made them, when they are ready.</p></div>
@@ -182,7 +214,7 @@
       <p>An open-source initiative by <a href="https://www.healthlabs.tech/" target="_blank" rel="noopener">Health Labs</a> to make medical research something anyone can see. CellGemma is a model by Google DeepMind. OpenCell is independent and not affiliated with Google.</p></div>
     <div><h3>Product</h3><ul><li><a href="/app/">Try it now</a></li><li><a href="/simulations/">Simulations</a></li><li><a href="/benchmarks/">Reported benchmarks</a></li><li><a href="/models/">Models</a></li></ul></div>
     <div><h3>Project</h3><ul><li><a data-repo href="https://github.com/healthlabstech/opencell" target="_blank" rel="noopener">GitHub</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="#credits">Credits</a></li><li><a href="mailto:security@healthlabs.tech">Security</a></li></ul></div>
-    <div><h3>CellGemma</h3><ul><li><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">Model card</a></li><li><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">Launch post</a></li><li><a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">Report</a></li></ul></div>
+    <div><h3>CellGemma</h3><ul><li><a href="/cellgemma/">CellGemma guide</a></li><li><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">Model card</a></li><li><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">Launch post</a></li><li><a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">Report</a></li></ul></div>
     <div class="legal"><span>© Health Labs · Open source, Apache-2.0</span><span>Research use only. Not for diagnosis or patient care.</span></div>
   </div></footer>
   <script type="module" src="/src/landing.js"></script>

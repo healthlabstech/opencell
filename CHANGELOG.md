@@ -4,6 +4,15 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+- Search and link previews: a title, description, canonical address, structured data and its own preview picture for every page, a page-not-found page and one-day caching for pictures.
+- A CellGemma guide page at `/cellgemma/`.
+- Docker and Cloudflare Tunnel deployment files in `deploy/docker/`, with plain http redirected to https.
+- Issue forms, code owners, support notes, citation file, CodeQL scanning and image builds in CI.
+
+### Updated
+- Dependencies: three.js 0.187, Vite 8, Vitest 5, GSAP 3.15.1; Node 24 in CI and images.
+
 ### Changed
 - The product is now called OpenCell. CellGemma stays the name of the model.
 - The 3D cell is rebuilt to match the design renders: a cut-open mitochondrion with folded cristae, pleated ER sheets dotted with ribosomes, a curved Golgi stack with vesicles, a matte nucleus with pores and a nucleolus, round vesicles, and a water-clear glass wall with a visible edge and a soft shadow. The dissect views use the same shapes.

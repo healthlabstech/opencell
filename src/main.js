@@ -391,7 +391,7 @@ if (PAGE === "models") {
 function updateAccount() {
   const u = $("#usage"), out = $("#signout");
   const on = api === hostedClient && hostedClient?.signedIn;
-  if (u) { u.hidden = !on; if (on && hostedClient.runsLeft != null) u.lastElementChild.textContent = `${hostedClient.runsLeft} free ${hostedClient.runsLeft === 1 ? "run" : "runs"} left`; }
+  if (u) { u.hidden = !(on && hostedClient.runsLeft != null); if (on && hostedClient.runsLeft != null) u.lastElementChild.textContent = `${hostedClient.runsLeft} free ${hostedClient.runsLeft === 1 ? "run" : "runs"} left`; }
   if (out) out.hidden = !on;
 }
 function startApp(mode) {
