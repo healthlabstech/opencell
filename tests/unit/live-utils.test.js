@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   PRESETS, KIND_LABEL, DATASET_NOTE, groupDatasets, buildRequest, checkForm, formFromPreset,
   fmtCount, fmtSeconds, fmtLfc, geneNamesForScene, barScale, summarize, statusText, describeTreatment, DATASET_LABEL, datasetText,
-  POKES, describeForm, pokeAvailability, formForKind, CELL_TYPE, cellTypeLine, cellLook, knobLine,
+  POKES, describeForm, pokeAvailability, formForKind, CELL_TYPE, cellTypeLine, cellLook, knobLine, formToParams, formFromParams,
 } from "../../src/live-utils.js";
 
 const DS = [
@@ -187,4 +187,42 @@ describe("describeForm", () => {
   it("cytokine", () => expect(describeForm({ kind: "cytokine", gene: "ifng" })).toBe("IFNG signal"));
   it("clinical", () => expect(describeForm({ kind: "clinical", text: "anti-PD-1 therapy" })).toBe("anti-PD-1 therapy"));
   it("nothing", () => { expect(describeForm(null)).toBe(""); expect(describeForm({ kind: "gene", genes: "" })).toBe(""); });
+});
+
+describe("shareable links", () => {
+  const params = (f) => formFromParams(formToParams(f), DS);
+  it("a drug form survives the round trip", () => {
+    const f = { ...drugForm(), cell: 3, name: "Drug X", smiles: "CCO", concentration: "2 uM" };
+    expect(params(f)).toEqual({ kind: "drug", dataset: "tahoe", cell: 3, name: "Drug X", smiles: "CCO", concentration: "2 uM", genes: "", gene: "", text: "", seed: "" });
+  });
+  it("each kind round-trips its own fields", () => {
+    expect(params({ kind: "gene", dataset: "k562", cell: 1, genes: "myc tp53" })).toMatchObject({ kind: "gene", dataset: "k562", genes: "myc tp53" });
+    expect(params({ kind: "cytokine", dataset: "parse", cell: 1, gene: "ifng" })).toMatchObject({ kind: "cytokine", gene: "ifng" });
+    expect(params({ kind: "clinical", dataset: "tisch", cell: 1, text: "anti-PD-1 therapy" })).toMatchObject({ kind: "clinical", text: "anti-PD-1 therapy" });
+  });
+  it("leaves blank fields out of the URL", () => {
+    const q = formToParams({ kind: "drug", dataset: "tahoe", cell: 1, name: "", smiles: "", concentration: "" });
+    expect(q.has("name")).toBe(false); expect(q.has("smiles")).toBe(false); expect(q.has("concentration")).toBe(false);
+  });
+  it("keeps a drug name with special characters readable", () => {
+    const q = formToParams({ kind: "drug", dataset: "tahoe", cell: 1, name: "A & B = C", smiles: "", concentration: "" });
+    expect(q.get("name")).toBe("A & B = C");
+    expect(formFromParams(q, DS).name).toBe("A & B = C");
+  });
+  it("a link never carries keys, servers or run state", () => {
+    const q = formToParams(drugForm());
+    expect(q.toString()).not.toMatch(/key|base|api|run/i);
+  });
+  it("ignores an unknown kind", () => expect(formFromParams(new URLSearchParams("dataset=tahoe&kind=magic"), DS)).toBeNull());
+  it("ignores an unknown dataset", () => expect(formFromParams(new URLSearchParams("dataset=zzz&kind=drug"), DS)).toBeNull());
+  it("ignores a dataset that does not match the kind", () => expect(formFromParams(new URLSearchParams("dataset=parse&kind=drug"), DS)).toBeNull());
+  it("ignores unrelated parameters", () => {
+    const f = formFromParams(new URLSearchParams("dataset=tahoe&kind=drug&name=Drug X&smiles=CCO&server=https://evil&key=secret"), DS);
+    expect(f.name).toBe("Drug X"); expect(f.smiles).toBe("CCO"); expect(f.dataset).toBe("tahoe");
+  });
+  it("clamps the control cell to the dataset's real cells", () => {
+    expect(formFromParams(new URLSearchParams("dataset=tahoe&kind=drug&cell=99"), DS).cell).toBe(5);
+    expect(formFromParams(new URLSearchParams("dataset=tahoe&kind=drug&cell=0"), DS).cell).toBe(1);
+    expect(formFromParams(new URLSearchParams("dataset=tahoe&kind=drug&cell=abc"), DS).cell).toBe(1);
+  });
 });

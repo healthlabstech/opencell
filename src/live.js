@@ -3,7 +3,7 @@ import {
   PRESETS, datasetText, groupDatasets, buildRequest, checkForm, formFromPreset,
   fmtCount, fmtSeconds, fmtLfc, geneNamesForScene, barScale, summarize,
   pokeAvailability, formForKind, cellTypeLine, cellLook, knobLine, CONTROL_NOTE, CONTROL_LINE, DATASET_LABEL, describeTreatment,
-  explainResult, resultCsv, resultJson, downloadName, summaryText, queueText,
+  explainResult, resultCsv, resultJson, downloadName, summaryText, queueText, formToParams, formFromParams,
 } from "./live-utils.js";
 import { connectView, testConnection, saveConnection, forgetConnection, loadConnection, makeKey } from "./connect.js";
 
@@ -43,7 +43,9 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
       if (!h.ok) throw Object.assign(new Error(h.error || "The model is still loading."), { kind: h.loading ? "loading" : "server" });
       S.canShare = !!h.share;
       if (!S.datasets.length) S.datasets = (await api.datasets()).datasets;
-      if (!S.form) { S.form = formFromPreset(PRESETS[0]); }
+      // A shared link may carry the setup (dataset, kind, treatment, control cell).
+      // It fills the form but never runs: a run costs a free run.
+      if (!S.form) { S.form = formFromParams(new URLSearchParams(globalThis.location?.search || ""), S.datasets) || formFromPreset(PRESETS[0]); }
       onLook?.(S.form.dataset, S.form.cell);
     } catch (e) {
       S.offline = true; S.error = e; render(); return;
@@ -137,6 +139,7 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
       ${fields()}
       <label class="cellrow"><span class="lt">Control cell <small>· of ${n}</small></span><span class="cellpick"><input name="cell" type="number" min="1" max="${n}" value="${esc(S.form.cell)}" /></span><em>Real cells shipped with the model.</em></label>
       <button class="run" type="submit"${S.status === "running" ? " disabled" : ""}>${S.status === "running" ? `<span class="spinner light" aria-hidden="true"></span> Running…` : "Run on the model"}</button>
+      <div class="dl"><button class="btn-line" type="button" data-link>Copy link to this setup</button></div>
     </form>`;
   }
 
@@ -163,7 +166,7 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
       ${r.control ? `<div class="kv" data-testid="control"><span>Real control cell</span><b>${esc(r.control.cell_id)}</b><p class="top-genes">Its most active genes: ${esc((r.control.top_genes || []).slice(0, 5).join(", "))}.</p></div>` : ""}
       ${r.truncated ? `<p class="note">The model was stopped early to keep this quick. These are the genes it ranked first, not its full list.</p>` : ""}
       <p class="honest">A prediction, not a lab result.</p>
-      <button class="btn-line" type="button" data-change-treatment>Change treatment</button></div>`;
+      <div class="dl"><button class="btn-line" type="button" data-change-treatment>Change treatment</button><button class="btn-line" type="button" data-link>Copy link</button></div></div>`;
   }
 
   // left card while a gene is open: the ranked list, so you can jump between genes
@@ -210,6 +213,13 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
     const { what, next } = explainResult(r);
     return `<div class="meaning" data-testid="meaning"><h3>What this means</h3><ul>${what.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <h3>What to do with it</h3><ul>${next.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  }
+
+  /** The page's URL with the current form's params, ready to send to a colleague. */
+  function linkFor(f) {
+    const u = new URL(globalThis.location?.href || "https://opencell.example/");
+    u.search = formToParams(f).toString();
+    return u.toString();
   }
 
   function download(kind) {
@@ -377,6 +387,8 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
     if (ev.target.closest("[data-share]")) { sendShare(); return; }
     const dl = ev.target.closest("[data-dl]");
     if (dl) { download(dl.dataset.dl); if (dl.dataset.dl === "copy") { dl.textContent = "Copied"; } return; }
+    const ln = ev.target.closest("[data-link]");
+    if (ln && S.form) { Promise.resolve(copy(linkFor(S.form))).then(() => { ln.textContent = "Copied"; }, () => { ln.textContent = "Select and copy"; }); return; }
     if (ev.target.closest("[data-change-mode]")) { onMode?.(); return; }
     if (ev.target.closest("[data-forget]")) { if (store) forgetConnection(store); C.base = ""; C.key = ""; C.result = null; render(true); return; }
   });
