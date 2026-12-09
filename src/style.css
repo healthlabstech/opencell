@@ -991,3 +991,7 @@ a.mrow:hover:not(.on) { background: var(--soft); } .mrow.soon { opacity: .6; }
   .app .top .nav-links { order: 3; flex: 1 0 100%; width: 100%; min-width: 0; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
   .app .top .nav-links a:nth-child(n) { flex: none; padding: 0 8px; font-size: 13px; white-space: nowrap; }
 }
+
+/* Share link: on the run card the two buttons sit side by side and share the width */
+.runsum .dl { display: flex; gap: 8px; margin-top: auto; }
+.runsum .dl .btn-line { flex: 1; width: auto; margin-top: 0; padding: 0 8px; height: 40px; }
