@@ -56,7 +56,7 @@ describe("buildRequest", () => {
     expect("seed" in buildRequest({ ...drugForm(), seed: "" })).toBe(false);
     expect("seed" in buildRequest({ ...drugForm(), seed: "x" })).toBe(false);
   });
-  it("defaults to 512 new tokens, about half a minute on a GPU machine", () => expect(buildRequest(drugForm()).max_new_tokens).toBe(512));
+  it("asks for up to 1024 new tokens, so the whole answer fits", () => expect(buildRequest(drugForm()).max_new_tokens).toBe(1024));
   it("lets a caller ask for more", () => expect(buildRequest({ ...drugForm(), maxTokens: 2048 }).max_new_tokens).toBe(2048));
 });
 

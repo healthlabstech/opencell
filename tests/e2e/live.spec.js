@@ -182,8 +182,8 @@ test.describe("Run it live (mocked server)", () => {
     await page.locator(".poke[data-poke=gene]").click();
     await page.locator("#lf .run").click();
     await expect(page.locator(".run-card")).toBeVisible();
-    await page.evaluate(() => window.__app.step(0.05, 40));
-    await expect(page.locator("#pins .pin.muted.on span", { hasText: "MYC off" })).toBeVisible({ timeout: 20000 });
+    await page.locator("#modes button", { hasText: "Cut open" }).click();   // the label sits in the nucleus, so the cell has to be open
+    await expect(page.locator("#pins .pin.call.muted.on .cbox", { hasText: "MYC off" })).toBeVisible({ timeout: 20000 });
     release();
     await expect(page.locator("[data-testid=result]")).toBeVisible();
     await expect(page.locator("#pins .pin.muted", { hasText: "MYC off" })).toHaveCount(1); // still there beside the effects
