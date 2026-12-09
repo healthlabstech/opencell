@@ -1,0 +1,15 @@
+name: Dataset or model
+description: Add control cells for a dataset, or connect another model
+labels: [enhancement, "area: data"]
+body:
+  - type: input
+    attributes: { label: Dataset or model, placeholder: "sci-Plex 3 control cells" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Where it comes from, description: "Link to the data or model card." }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Licence, description: "We can only ship data and models whose licence allows it." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What it would let people do }

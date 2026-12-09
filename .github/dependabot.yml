@@ -1,14 +1,30 @@
+# Updates arrive monthly and grouped, so there is one pull request to test per area instead of one per package.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 4
+    groups:
+      npm-minor-and-patch: { update-types: [minor, patch] }
   - package-ecosystem: pip
     directory: /gateway
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    versioning-strategy: increase-if-necessary
+    groups:
+      gateway: { patterns: ["*"] }
   - package-ecosystem: pip
     directory: /server
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    versioning-strategy: increase-if-necessary
+    ignore:
+      # The model server pins a tested version (deploy/docker/model-constraints.txt): newer ones failed to load
+      # CellGemma offline. Upgrade it by hand, with a real model load.
+      - dependency-name: transformers
+    groups:
+      server: { patterns: ["*"] }
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    groups:
+      actions: { patterns: ["*"] }

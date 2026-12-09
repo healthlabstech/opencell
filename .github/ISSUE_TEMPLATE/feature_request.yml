@@ -1,0 +1,17 @@
+name: Feature request
+description: An idea that would help you use CellGemma or another model
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: The problem you are trying to solve, description: "Who has it, and when?" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What you would like to happen }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Anything you tried instead }
+  - type: checkboxes
+    attributes:
+      label: Can you help?
+      options:
+        - label: I would like to work on this

@@ -3,6 +3,7 @@
 > OpenCell is an open-source initiative by Health Labs to make medical research easier to see, test and share. It turns what AI models predict about cells into pictures you can explore. CellGemma, an open model from Google DeepMind, is the first model. OpenCell is independent and not affiliated with Google.
 
 ## Pages
+- [CellGemma guide](https://opencell.healthlabs.tech/cellgemma/): what CellGemma (google/cellgemma-e4b) is, how to try it online or run it yourself, its 13 datasets, hardware needs and limits
 - [Home](https://opencell.healthlabs.tech/): what OpenCell is, how it works, credits and FAQ
 - [Try it](https://opencell.healthlabs.tech/app/): run CellGemma on a real control cell and see which genes move
 - [Models](https://opencell.healthlabs.tech/models/): what CellGemma takes in and gives back, and how to connect your own model

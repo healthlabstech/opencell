@@ -3,3 +3,6 @@ contact_links:
   - name: Report a security problem
     url: https://github.com/healthlabstech/opencell/security/advisories/new
     about: Please do not open a public issue for a security problem.
+  - name: Try it, or read the CellGemma guide
+    url: https://opencell.healthlabs.tech/cellgemma/
+    about: How CellGemma works, what runs today and how to host it.

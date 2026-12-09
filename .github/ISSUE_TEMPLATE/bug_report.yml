@@ -1,0 +1,20 @@
+name: Bug report
+description: Something does not work, or looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you. Please remove any key, token or personal data before you paste. Security problems go to the private form, not here."
+  - type: textarea
+    attributes: { label: What happened, description: "And what you expected instead." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Steps to reproduce, placeholder: "1. Open ...\n2. Choose ...\n3. See ..." }
+    validations: { required: true }
+  - type: dropdown
+    attributes: { label: Where were you running it?, options: [Hosted site, My own CellGemma server, Self hosted, Tests or development] }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Browser and device, placeholder: "Chrome 142 on a Pixel 9" }
+  - type: textarea
+    attributes: { label: Logs or screenshots }

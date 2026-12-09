@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use OpenCell in research, please cite it, and cite CellGemma (Google DeepMind) for the model."
+title: "OpenCell: a visual interface for models that predict how cells respond"
+type: software
+authors:
+  - name: "Health Labs"
+    website: "https://www.healthlabs.tech/"
+repository-code: "https://github.com/healthlabstech/opencell"
+url: "https://opencell.healthlabs.tech/"
+license: Apache-2.0
+keywords:
+  - CellGemma
+  - perturbation prediction
+  - single-cell RNA sequencing
+  - drug response
+  - gene knockdown
+  - visualization

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://opencell.healthlabs.tech/</loc></url>
+  <url><loc>https://opencell.healthlabs.tech/cellgemma/</loc></url>
   <url><loc>https://opencell.healthlabs.tech/app/</loc></url>
   <url><loc>https://opencell.healthlabs.tech/simulations/</loc></url>
   <url><loc>https://opencell.healthlabs.tech/benchmarks/</loc></url>

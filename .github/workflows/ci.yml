@@ -4,35 +4,57 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   web:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
       - run: npm test
-      - run: node scripts/build-pages.mjs && git diff --exit-code -- app simulations benchmarks privacy
+      - run: node scripts/build-pages.mjs && git diff --exit-code -- app simulations benchmarks privacy models
+      - run: npm run build
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --project=desktop --project=mobile
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with: { name: playwright-results, path: test-results }
   gateway:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12", cache: pip, cache-dependency-path: gateway/requirements.txt }
       - run: pip install -r gateway/requirements.txt
       - run: python -m pytest gateway/tests -q
   server:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: pip install numpy fastapi "uvicorn[standard]" httpx pytest
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: cd server && python -m pytest -m "not live and not network" -q
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f deploy/docker/Dockerfile.web -t opencell-web .
+      - run: docker build -f deploy/docker/Dockerfile.gateway -t opencell-gateway .
