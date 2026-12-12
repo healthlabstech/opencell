@@ -37,6 +37,17 @@ export function groupDatasets(list) {
 }
 
 /** The form -> request body the API expects. Throws nothing: use `checkForm` first. */
+/** How many tokens the model may write. The hosted site keeps the default so a run ends in about a minute and a half. */
+export const ANSWER_LENGTHS = [
+  { tokens: 1024, label: "Short (1,024 tokens)", note: "The top of the model's list. About a minute and a half on a fast GPU." },
+  { tokens: 4096, label: "Longer (4,096 tokens)", note: "Four times as many genes. Several minutes." },
+  { tokens: 8192, label: "As the model card (8,192 tokens)", note: "The most the server allows. Can take 15 minutes or more." },
+];
+export function answerTokens(v) {
+  const n = Math.round(Number(v));
+  return Number.isFinite(n) && n >= 16 ? Math.min(n, 8192) : 1024;
+}
+
 export function buildRequest(form) {
   const kind = form.kind;
   const pert = { kind };
@@ -52,7 +63,7 @@ export function buildRequest(form) {
   } else {
     pert.text = (form.text || "").trim();
   }
-  const body = { dataset: form.dataset, perturbation: pert, cell_idx: Math.max(0, (Number(form.cell) || 1) - 1), top_n: 12, max_new_tokens: form.maxTokens || 1024 };
+  const body = { dataset: form.dataset, perturbation: pert, cell_idx: Math.max(0, (Number(form.cell) || 1) - 1), top_n: 12, max_new_tokens: answerTokens(form.maxTokens) };
   if (form.seed !== "" && form.seed != null && Number.isFinite(Number(form.seed))) body.seed = Number(form.seed);
   return body;
 }
@@ -278,7 +289,7 @@ export function explainResult(r) {
   what.push(r.n_down ? `${r.n_down} genes are predicted to become less active${down.length ? `, led by ${list(down)}` : ""}.` : "No genes are predicted to become less active.");
   what.push("Each bar is how far the model predicts a gene's RNA level moves compared with the same cell untreated, on a natural-log scale (a change of 0.33 is about 1.4 times). A longer bar is a bigger predicted change. It is a prediction, not a measurement.");
   what.push("The model lists the genes whose response is specific to this treatment, beyond the average response across the screen. Genes are DNA in the nucleus; what the model predicts is how much of each is copied into RNA.");
-  if (r.truncated) what.push("The model stopped early to keep this quick, so this is the top of its list, not everything it would have said.");
+  if (r.truncated) what.push("The model keeps listing genes for a very long time, so it was stopped early to keep this quick. What you see is the top of its ranked list, not the whole list.");
   const next = [];
   if (r.kind === "gene") next.push("Rank targets: genes whose switch-off moves the most are candidates to follow up. Run a few knockdowns and compare.");
   else next.push("Compare treatments: run a second drug or dose and see whether the same genes move. Overlap points to a shared effect.");

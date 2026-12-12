@@ -520,6 +520,7 @@ dialog::backdrop { background: rgba(243, 243, 243, .7); backdrop-filter: blur(6p
 .live-3 .pins { z-index: 2; }
 .pnote { margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
 .cellrow { position: relative; }
+.lenrow em { font-style: normal; font-weight: 450; font-size: 11.5px; color: var(--muted); }
 .cellrow em { font-style: normal; font-weight: 450; font-size: 11.5px; color: var(--muted); }
 .cellrow .cellpick input { max-width: 120px; }
 

@@ -77,6 +77,7 @@ export function createClient({ base = apiBase(), key = "", fetchImpl = (...a) =>
     gene: (symbol) => call(`/gene/${encodeURIComponent(symbol)}`, { timeout: 25000 }),
     genes: (q = "", limit = 25) => call(`/genes?q=${encodeURIComponent(q)}&limit=${limit}`),
     share: (run, note = "") => call("/share", { method: "POST", body: { consent: true, run, note } }),
-    predict: (body, opts = {}) => call("/predict", { method: "POST", body, timeout: predictTimeoutMs, signal: opts.signal }),
+    // a longer answer (your own model, up to 8,192 tokens) can take a quarter of an hour
+    predict: (body, opts = {}) => call("/predict", { method: "POST", body, timeout: body?.max_new_tokens > 1024 ? Math.max(predictTimeoutMs, 1800000) : predictTimeoutMs, signal: opts.signal }),
   };
 }

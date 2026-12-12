@@ -5,6 +5,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ## [Unreleased]
 
 ### Added
+- An answer length choice when you connect your own model (1,024, 4,096 or 8,192 tokens). The hosted site keeps 1,024 so a run ends in about a minute and a half.
 - Copy a link to a treatment setup, and open a link to fill the form (it never runs by itself). Thanks to @lb1192176991-lab.
 - Search and link previews: a title, description, canonical address, structured data and its own preview picture for every page, a page-not-found page and one-day caching for pictures.
 - A CellGemma guide page at `/cellgemma/`.
@@ -15,6 +16,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Dependencies: three.js 0.187, Vite 8, Vitest 5, GSAP 3.15.1; Node 24 in CI and images.
 
 ### Changed
+- The "stopped early" note now says you are seeing the top of the model's ranked list, and why. In a measured run the model had not finished its list after 8,192 tokens (14 minutes).
 - The product is now called OpenCell. CellGemma stays the name of the model.
 - The 3D cell is rebuilt to match the design renders: a cut-open mitochondrion with folded cristae, pleated ER sheets dotted with ribosomes, a curved Golgi stack with vesicles, a matte nucleus with pores and a nucleolus, round vesicles, and a water-clear glass wall with a visible edge and a soft shadow. The dissect views use the same shapes.
 

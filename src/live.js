@@ -3,7 +3,7 @@ import {
   PRESETS, datasetText, groupDatasets, buildRequest, checkForm, formFromPreset,
   fmtCount, fmtSeconds, fmtLfc, geneNamesForScene, barScale, summarize,
   pokeAvailability, formForKind, cellTypeLine, cellLook, knobLine, CONTROL_NOTE, CONTROL_LINE, DATASET_LABEL, describeTreatment,
-  explainResult, resultCsv, resultJson, downloadName, summaryText, queueText, formToParams, formFromParams,
+  explainResult, ANSWER_LENGTHS, answerTokens, resultCsv, resultJson, downloadName, summaryText, queueText, formToParams, formFromParams,
 } from "./live-utils.js";
 import { connectView, testConnection, saveConnection, forgetConnection, loadConnection, makeKey } from "./connect.js";
 
@@ -149,6 +149,7 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
       <div class="label">3&nbsp;&nbsp;Details</div>
       ${fields()}
       <label class="cellrow"><span class="lt">Control cell <small>· of ${n}</small></span><span class="cellpick"><input name="cell" type="number" min="1" max="${n}" value="${esc(S.form.cell)}" /></span><em>Real cells shipped with the model.</em></label>
+      ${isHosted ? "" : `<label class="lenrow"><span class="lt">Answer length <small>· your own model</small></span><select name="maxTokens">${ANSWER_LENGTHS.map((o) => `<option value="${o.tokens}"${o.tokens === answerTokens(S.form.maxTokens) ? " selected" : ""}>${esc(o.label)}</option>`).join("")}</select><em>${esc(ANSWER_LENGTHS.find((o) => o.tokens === answerTokens(S.form.maxTokens))?.note || "")}</em></label>`}
       <button class="run" type="submit"${S.status === "running" ? " disabled" : ""}>${S.status === "running" ? `<span class="spinner light" aria-hidden="true"></span> Running…` : "Run on the model"}</button>
       <div class="dl"><button class="btn-line" type="button" data-link>Copy link to this setup</button></div>
     </form>`;
@@ -159,7 +160,7 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
   const runPct = (secs) => Math.min(92, 92 * (1 - Math.exp(-secs / (S.typical / 2.2))));
   function running() {
     const queued = isHosted && S.queue?.status === "queued", pct = Math.round(runPct((performance.now() - S.started) / 1000));
-    const usual = S.typical >= 90 ? `about ${Math.round(S.typical / 60)} minutes` : S.typical >= 40 ? "about a minute" : "under a minute";
+    const long = !isHosted && answerTokens(S.form?.maxTokens) > 1024, usual = long ? "several minutes, and longer on a slower GPU" : S.typical >= 90 ? `about ${Math.round(S.typical / 60)} minutes` : S.typical >= 40 ? "about a minute" : "under a minute";
     return `<div class="receipt run-card" role="status" aria-live="polite" aria-busy="true">
       <div class="rc-head"><b>${queued ? "Waiting for a free model server" : "The model is writing its answer"}</b><button class="ghost" type="button" data-cancel>Stop</button></div>
       <div class="pbar${queued ? " ind" : ""}" role="progressbar" aria-label="${queued ? "Waiting in line" : "Progress"}" aria-valuemin="0" aria-valuemax="100"${queued ? "" : ` aria-valuenow="${pct}"`}><i${queued ? "" : ` style="width:${pct}%" data-bar`}></i></div>
@@ -175,7 +176,7 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
     return `<div class="card runsum" data-testid="runsum"><h2>This run</h2>
       ${item("Treatment", describeTreatment(r).replace(/(\d) uM\b/g, "$1 µM"))}${item("Assay", DATASET_LABEL[r.dataset] || r.dataset)}${item("Cell", `${CONTROL_LINE[r.dataset] || cellTypeLine(r.dataset)}, control cell ${r.cell_idx + 1}`)}${item("Time", `${Math.round(r.seconds?.total ?? r.seconds?.generate ?? 0)} seconds`)}
       ${r.control ? `<div class="kv" data-testid="control"><span>Real control cell</span><b>${esc(r.control.cell_id)}</b><p class="top-genes">Its most active genes: ${esc((r.control.top_genes || []).slice(0, 5).join(", "))}.</p></div>` : ""}
-      ${r.truncated ? `<p class="note">The model stopped early at its length limit, so the genes it listed first are shown.</p>` : ""}
+      ${r.truncated ? `<p class="note">${isHosted ? `The model keeps listing genes for a very long time, so it was stopped early. You are seeing the top of its ranked list. ${onMode ? `<button class="ghost" type="button" data-change-mode>Use your own model for longer answers</button>` : ""}` : "The model was stopped early at your answer length, so you are seeing the top of its ranked list. Pick a longer answer length in the form to let it go on."}</p>` : ""}
       <p class="honest" data-testid="honest">This is a prediction from the model, not a result measured in a lab.</p>
       <div class="dl"><button class="btn-line" type="button" data-change-treatment>Change treatment</button><button class="btn-line" type="button" data-link>Copy link</button></div></div>`;
   }
@@ -373,7 +374,7 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
     const pk = ev.target.closest("[data-poke]");
     if (pk && S.form && !pk.disabled) {
       const f = formForKind(pk.dataset.poke, S.datasets);
-      if (f) { S.form = f; S.status = "idle"; S.error = null; S.card = null; render(); onLook?.(f.dataset, f.cell); onPoke?.(pk.dataset.poke, 4); }
+      if (f) { f.maxTokens = S.form.maxTokens; S.form = f; S.status = "idle"; S.error = null; S.card = null; render(); onLook?.(f.dataset, f.cell); onPoke?.(pk.dataset.poke, 4); }
       return;
     }
     const g = ev.target.closest("[data-gene]");
@@ -386,7 +387,7 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
     const ph = ev.target.closest("[data-phase]");
     if (ph) { clearTimeout(S.phaseTimer); S.after = ph.dataset.phase === "after"; onPhase?.(S.after); applyPhase(); return; }
     const p = ev.target.closest("[data-preset]");
-    if (p && S.form) { S.form = formFromPreset(PRESETS.find((x) => x.id === p.dataset.preset)); S.status = "idle"; S.error = null; S.card = null; render(); onLook?.(S.form.dataset, S.form.cell); onPoke?.(S.form.kind, 4); return; }
+    if (p && S.form) { S.form = { ...formFromPreset(PRESETS.find((x) => x.id === p.dataset.preset)), maxTokens: S.form.maxTokens }; S.status = "idle"; S.error = null; S.card = null; render(); onLook?.(S.form.dataset, S.form.cell); onPoke?.(S.form.kind, 4); return; }
     if (ev.target.closest("[data-cancel]")) { cancel(); return; }
     if (ev.target.closest("[data-retry]")) { enter(); return; }
     if (ev.target.closest("[data-change-server]")) { C.open = true; C.result = null; render(); return; }
@@ -410,6 +411,7 @@ export function createLive({ api, side, onResult, onState, onPoke, onRun, onPhas
     if (t.name === "share-note") { S.share.note = t.value; return; }
     if (!S.form || !t.name) return;
     S.form[t.name] = t.value; markPresets();
+    if (t.name === "maxTokens") { const em = t.parentElement?.querySelector("em"); if (em) em.textContent = ANSWER_LENGTHS.find((o) => o.tokens === answerTokens(t.value))?.note || ""; }
   });
   side.addEventListener("change", (ev) => {
     const t = ev.target;
